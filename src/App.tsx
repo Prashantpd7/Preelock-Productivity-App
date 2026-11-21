@@ -1,0 +1,79 @@
+import { useState, useEffect } from 'react';
+import { Page } from './types';
+import { Navbar } from './components/Navbar';
+import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { DownloadPage } from './pages/DownloadPage';
+import { ContactPage } from './pages/ContactPage';
+
+export function App() {
+  const [currentPage, setCurrentPage] = useState<Page>('home');
+  const [selectedPlatform, setSelectedPlatform] = useState<string | undefined>();
+
+  // Sync with browser hash for shareable URLs (#download, #contact, #home)
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#/', '').replace('#', '');
+      if (hash === 'download' || hash === 'downloads') {
+        setCurrentPage('download');
+      } else if (hash === 'contact') {
+        setCurrentPage('contact');
+      } else {
+        setCurrentPage('home');
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const navigateTo = (page: Page) => {
+    setCurrentPage(page);
+    window.location.hash = `#/${page}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectDownloadPlatform = (platformId: string) => {
+    setSelectedPlatform(platformId);
+    navigateTo('download');
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#101211] text-[#e8ece8] selection:bg-[#c3ed9b]/30 selection:text-[#c3ed9b]">
+      {/* Sticky Navigation Bar */}
+      <Navbar
+        currentPage={currentPage}
+        setCurrentPage={navigateTo}
+      />
+
+      {/* Main Page Content */}
+      <main className="flex-1">
+        {currentPage === 'home' && (
+          <HomePage
+            setCurrentPage={navigateTo}
+            onSelectDownloadPlatform={handleSelectDownloadPlatform}
+          />
+        )}
+
+        {currentPage === 'download' && (
+          <DownloadPage
+            initialPlatform={selectedPlatform}
+            setCurrentPage={navigateTo}
+          />
+        )}
+
+        {currentPage === 'contact' && (
+          <ContactPage
+            setCurrentPage={navigateTo}
+          />
+        )}
+      </main>
+
+      {/* Site Footer */}
+      <Footer setCurrentPage={navigateTo} />
+    </div>
+  );
+}
+
+export default App;

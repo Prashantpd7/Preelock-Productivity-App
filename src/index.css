@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-preelock-bg: #101211;
+  --color-preelock-panel: #191c1a;
+  --color-preelock-panel-hover: #212622;
+  --color-preelock-side: #141715;
+  --color-preelock-border: #2b302c;
+  --color-preelock-border-light: #3e4740;
+  --color-preelock-text: #e8ece8;
+  --color-preelock-muted: #9ba69e;
+  --color-preelock-dim: #67756b;
+  --color-preelock-accent: #c3ed9b;
+  --color-preelock-accent-hover: #b2e485;
+  --color-preelock-accent-dark: #172213;
+  --color-preelock-hover: #242a25;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #101211;
+  color: #e8ece8;
+}
+
+/* Custom glow and backdrop effects */
+.radial-glow {
+  background: radial-gradient(circle at 50% -20%, rgba(195, 237, 155, 0.12), rgba(16, 18, 17, 0) 70%);
+}
+
+.radial-glow-bottom {
+  background: radial-gradient(circle at 50% 120%, rgba(195, 237, 155, 0.08), rgba(16, 18, 17, 0) 70%);
+}
+
+.grid-bg {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(43, 48, 44, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 48, 44, 0.35) 1px, transparent 1px);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #101211;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #2b302c;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #3e4740;
+}

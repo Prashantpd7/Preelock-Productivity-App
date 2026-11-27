@@ -578,7 +578,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <h3 className="text-sm font-bold text-[#e8ece8] group-hover:text-[#c3ed9b] transition">
               Microsoft Store
             </h3>
-            <p className="text-xs text-[#9ba69e] mt-1">Store ID: 9NCZGZM843N5</p>
+            <p className="text-xs text-[#9ba69e] mt-1">Official Microsoft Store listing</p>
             <div className="mt-4 flex items-center justify-between text-xs text-[#c3ed9b] font-medium">
               <span>Get in Store</span>
               <ExternalLink className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition" />

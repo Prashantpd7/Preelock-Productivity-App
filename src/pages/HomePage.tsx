@@ -97,14 +97,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 px-4 sm:px-6 lg:px-8 text-center">
         <div className="mx-auto max-w-4xl space-y-6">
           
-          {/* Release Tag Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#2b302c] bg-[#191c1a]/80 px-3.5 py-1 text-xs font-medium text-[#9ba69e] backdrop-blur transition hover:border-[#c3ed9b]/40">
-            <span className="flex h-2 w-2 rounded-full bg-[#c3ed9b] animate-pulse"></span>
-            <span className="text-[#e8ece8]">Preelock v0.5.4 Released</span>
-            <span className="text-[#2b302c]">•</span>
-            <span className="text-[#c3ed9b]">Local-First Focus & Anti-Distraction</span>
-          </div>
-
           {/* Screen Forge-style Giant Bold Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#e8ece8] leading-[1.08]">
             The focus & screen time app built for indie builders who ship fast

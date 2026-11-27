@@ -27,7 +27,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
   const platforms = [
     {
       id: 'ms-store',
-      name: 'Microsoft Store Application',
+      name: 'Windows MS Store Application',
       arch: 'MSIX Packaged App',
       version: 'v1.5.4.0',
       size: 'Store Streaming (~20 MB)',
@@ -92,10 +92,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
       
       {/* Page Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#c3ed9b]/10 px-3.5 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
-          <Download className="h-3.5 w-3.5 text-[#c3ed9b]" />
-          <span>Official Preelock Downloads</span>
-        </div>
+
         <h1 className="text-4xl sm:text-5xl font-extrabold text-[#e8ece8] tracking-tight">
           Download Preelock for Your Device
         </h1>

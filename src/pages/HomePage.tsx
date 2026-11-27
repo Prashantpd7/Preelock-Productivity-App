@@ -113,48 +113,30 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================= */}
       {/* 1. HERO SECTION (Screen Forge Aesthetic)                  */}
       {/* ========================================================= */}
-      <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+      <section className="relative pt-10 pb-12 md:pt-14 md:pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 xl:gap-10 items-center">
           <div className="space-y-6 text-left">
           
           {/* Screen Forge-style Giant Bold Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#e8ece8] leading-[1.08]">
+          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-[#e8ece8] leading-[1.08]">
              Make your laptop a distraction-free workspace
           </h1>
 
           {/* Subtitle */}
-          <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl text-[#9ba69e] leading-relaxed font-normal">
+          <p className="mx-auto max-w-2xl text-base sm:text-lg text-[#9ba69e] leading-relaxed font-normal">
              Everything you need to focus, blocking, Pomodoro and screen time, free on your PC. No account, no cloud, no tracking. Your data stays yours.
           </p>
 
           </div>
-          <div className="flex items-center justify-center">
-            {/* macOS-style window chrome — border + traffic lights only (no text/badge/tabs) */}
-            <div className="relative w-full rounded-2xl border border-[#9ba69e]/25 bg-[#141715] p-2 sm:p-3 shadow-[0_20px_70px_rgba(0,0,0,0.8)] overflow-hidden">
-              {/* Title bar — just the three traffic lights */}
-              <div className="flex h-9 items-center justify-start px-3 border-b border-[#9ba69e]/15 bg-[#191c1a]/90 rounded-t-xl">
-                <span className="h-3 w-3 rounded-full bg-[#ff5f56] inline-block"></span>
-                <span className="h-3 w-3 rounded-full bg-[#ffbd2e] inline-block ml-2"></span>
-                <span className="h-3 w-3 rounded-full bg-[#27c93f] inline-block ml-2"></span>
-              </div>
-              {/* Image content inside the bordered window */}
-              <div className="bg-[#101211] rounded-b-xl overflow-hidden">
-                <img src="/assets/preelock-focus-session.png" alt="Preelock App" className="w-full block" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <AnimatedNumber />
 
         {/* ========================================================= */}
-        {/* 2. HERO APP SHOWCASE WINDOW (Screen Forge Window Mockup)  */}
+        {/* 2. ACTIVE PROTECTION & FOCUS SHOWCASE                    */}
         {/* ========================================================= */}
-        <div id="demo-preview" className="mx-auto mt-12 sm:mt-16 max-w-5xl">
-          <div className="relative rounded-2xl border border-[#2b302c] bg-[#141715] p-2 sm:p-3 shadow-[0_20px_70px_rgba(0,0,0,0.8)] overflow-hidden">
+        <div id="demo-preview" className="min-w-0 w-full">
+          <div className="relative rounded-2xl border border-[#2b302c] bg-[#141715] p-2 shadow-[0_20px_70px_rgba(0,0,0,0.8)] overflow-hidden">
             
             {/* macOS Window Title Bar */}
-            <div className="flex h-10 items-center justify-between px-3 border-b border-[#2b302c] bg-[#191c1a]/90 rounded-t-xl">
+            <div className="flex h-9 items-center justify-between px-2 sm:px-3 border-b border-[#2b302c] bg-[#191c1a]/90 rounded-t-xl">
               {/* Traffic Lights */}
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full bg-[#ff5f56] inline-block"></span>
@@ -172,17 +154,17 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               {/* Window Controls Right Badge */}
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-[#c3ed9b]/15 px-2 py-0.5 text-[10px] font-semibold text-[#c3ed9b] border border-[#c3ed9b]/30">
+                <span className="hidden sm:inline-flex rounded-full bg-[#c3ed9b]/15 px-2 py-0.5 text-[10px] font-semibold text-[#c3ed9b] border border-[#c3ed9b]/30">
                   Local-First Engine
                 </span>
               </div>
             </div>
 
             {/* Feature Tabs Selector inside Window */}
-            <div className="flex flex-wrap items-center justify-start gap-1 p-2 bg-[#101211]/90 border-b border-[#2b302c] text-xs">
+            <div className="flex flex-wrap items-center justify-start gap-0.5 p-1.5 bg-[#101211]/90 border-b border-[#2b302c] text-[10px] sm:text-[11px]">
               <button
                 onClick={() => setMockupTab('sessions')}
-                className={`px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 ${
+                className={`px-2 py-1.5 rounded-lg font-medium transition flex items-center gap-1 ${
                   mockupTab === 'sessions'
                     ? 'bg-[#191c1a] text-[#c3ed9b] border border-[#2b302c]'
                     : 'text-[#9ba69e] hover:text-[#e8ece8]'
@@ -194,7 +176,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <button
                 onClick={() => setMockupTab('blocker')}
-                className={`px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 ${
+                className={`px-2 py-1.5 rounded-lg font-medium transition flex items-center gap-1 ${
                   mockupTab === 'blocker'
                     ? 'bg-[#191c1a] text-[#c3ed9b] border border-[#2b302c]'
                     : 'text-[#9ba69e] hover:text-[#e8ece8]'
@@ -206,7 +188,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <button
                 onClick={() => setMockupTab('analytics')}
-                className={`px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 ${
+                className={`px-2 py-1.5 rounded-lg font-medium transition flex items-center gap-1 ${
                   mockupTab === 'analytics'
                     ? 'bg-[#191c1a] text-[#c3ed9b] border border-[#2b302c]'
                     : 'text-[#9ba69e] hover:text-[#e8ece8]'
@@ -218,7 +200,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <button
                 onClick={() => setMockupTab('adult')}
-                className={`px-3 py-1.5 rounded-lg font-medium transition flex items-center gap-1.5 ${
+                className={`px-2 py-1.5 rounded-lg font-medium transition flex items-center gap-1 ${
                   mockupTab === 'adult'
                     ? 'bg-[#191c1a] text-[#c3ed9b] border border-[#2b302c]'
                     : 'text-[#9ba69e] hover:text-[#e8ece8]'
@@ -230,46 +212,46 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Window Content Display */}
-            <div className="relative bg-[#101211] p-4 sm:p-6 rounded-b-xl overflow-hidden min-h-[420px] flex flex-col justify-center">
+            <div className="relative bg-[#101211] p-3 sm:p-4 rounded-b-xl overflow-hidden min-h-[300px] flex flex-col justify-center">
               
               {mockupTab === 'sessions' && (
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center text-left">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-left">
                   {/* Left: Timer Simulation */}
-                  <div className="md:col-span-5 bg-[#191c1a] border border-[#2b302c] rounded-2xl p-6 text-center space-y-4">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#c3ed9b]/10 px-2.5 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/20">
+                  <div className="lg:col-span-5 bg-[#191c1a] border border-[#2b302c] rounded-2xl p-3 sm:p-4 text-center space-y-3">
+                    <div className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#c3ed9b]/10 px-2 py-1 text-[10px] sm:text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/20">
                       <Flame className="h-3.5 w-3.5 text-[#c3ed9b]" />
                       <span>Deep Focus Mode Active</span>
                     </div>
 
                     {/* Circular Timer Ring representation */}
-                    <div className="relative mx-auto flex h-36 w-36 items-center justify-center rounded-full border-4 border-[#2b302c] border-t-[#c3ed9b] border-r-[#c3ed9b] shadow-[0_0_30px_rgba(195,237,155,0.15)]">
+                    <div className="relative mx-auto flex h-28 w-28 items-center justify-center rounded-full border-4 border-[#2b302c] border-t-[#c3ed9b] border-r-[#c3ed9b] shadow-[0_0_30px_rgba(195,237,155,0.15)]">
                       <div className="text-center">
-                        <div className="text-3xl font-extrabold tracking-tight text-[#e8ece8] font-mono">
+                        <div className="text-2xl font-extrabold tracking-tight text-[#e8ece8] font-mono">
                           24:38
                         </div>
                         <div className="text-[11px] font-medium text-[#9ba69e]">Pomodoro Cycle 1 of 4</div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-center gap-3 pt-2">
-                      <span className="rounded-lg bg-[#242a25] px-3 py-1 text-xs text-[#9ba69e] border border-[#2b302c]">
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                      <span className="rounded-lg bg-[#242a25] px-2 py-1 text-[10px] sm:text-xs text-[#9ba69e] border border-[#2b302c]">
                         Strict Lock Engaged
                       </span>
-                      <span className="rounded-lg bg-[#242a25] px-3 py-1 text-xs text-[#c3ed9b] border border-[#2b302c]">
+                      <span className="rounded-lg bg-[#242a25] px-2 py-1 text-[10px] sm:text-xs text-[#c3ed9b] border border-[#2b302c]">
                         12 Distractions Blocked
                       </span>
                     </div>
                   </div>
 
                   {/* Right: Actual App Screenshot or UI Details */}
-                  <div className="md:col-span-7 space-y-4">
-                    <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-4 overflow-hidden relative group">
+                  <div className="lg:col-span-7">
+                    <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-3 overflow-hidden relative group">
                       <img
                         src="/assets/preelock-focus-session.png"
                         alt="Preelock focus session setup on macOS"
-                        className="block h-auto max-h-[340px] w-full rounded-lg border border-[#2b302c] object-contain object-left-top"
+                        className="block h-auto max-h-[220px] w-full rounded-lg border border-[#2b302c] object-contain object-left-top"
                       />
-                      <div className="pt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#9ba69e]">
+                      <div className="pt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] sm:text-xs text-[#9ba69e]">
                         <span>Full macOS & Windows native UI</span>
                         <span className="text-[#c3ed9b] font-medium">Zero Telemetry • SQLite Powered</span>
                       </div>
@@ -279,7 +261,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               )}
 
               {mockupTab === 'blocker' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 text-left">
                   {/* Apps Blocked Card */}
                   <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-5 space-y-4">
                     <div className="flex items-center justify-between border-b border-[#2b302c] pb-3">
@@ -342,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               )}
 
               {mockupTab === 'analytics' && (
-                <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-6 text-left space-y-6">
+                <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-4 text-left space-y-4">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-[#2b302c] pb-4">
                     <div>
                       <h4 className="text-base font-bold text-[#e8ece8]">Local Screen Time & Productivity Insights</h4>
@@ -402,6 +384,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
         </div>
+        </div>
+        <AnimatedNumber />
       </section>
 
       {/* ========================================================================= */}
@@ -780,7 +764,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             Loved by Builders Who Ship
           </h2>
           <p className="text-sm sm:text-base text-[#9ba69e]">
-            See how founders, software developers, and researchers protect their flow.
+            See how makers, software developers, and researchers protect their flow.
           </p>
         </div>
 
@@ -811,7 +795,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               <div>
                 <div className="text-xs font-bold text-[#e8ece8]">Sarah R.</div>
-                <div className="text-[11px] text-[#9ba69e]">UI/UX Designer & Founder</div>
+                <div className="text-[11px] text-[#9ba69e]">UI/UX Designer</div>
               </div>
             </div>
           </div>
@@ -885,7 +869,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => setCurrentPage('contact')}
                 className="text-[#c3ed9b] font-medium hover:underline"
               >
-                Contact the founder directly →
+                Contact us directly →
               </button>
             </p>
           </div>
@@ -919,7 +903,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => setCurrentPage('contact')}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[#2b302c] bg-[#141715] px-6 py-3.5 text-sm font-semibold text-[#e8ece8] hover:bg-[#242a25] transition"
               >
-                <span>Contact Founder</span>
+                <span>Contact</span>
               </button>
             </div>
 

@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
               <button
                 onClick={() => navigateTo('contact')}
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2b302c] bg-[#191c1a] text-[#e8ece8] hover:text-[#c3ed9b] hover:border-[#3e4740] transition"
-                title="Email the Founder"
+                title="Email Us"
               >
                 <Mail className="h-4 w-4" />
               </button>
@@ -168,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
 
           {/* Col 5: Open Source & Contact */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#e8ece8]">Founder & Community</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#e8ece8]">Community</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <button
@@ -176,7 +176,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                   className="hover:text-[#c3ed9b] transition flex items-center gap-1"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#c3ed9b]" />
-                  <span>Contact Founder</span>
+                  <span>Contact</span>
                 </button>
               </li>
               <li>

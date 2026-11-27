@@ -385,17 +385,17 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
         )}
       </section>
 
-      {/* Direct Contact with Founder Banner */}
+      {/* Direct Contact Banner */}
       <div className="text-center bg-[#191c1a] border border-[#2b302c] rounded-2xl p-8 space-y-4">
         <h3 className="text-xl font-bold text-[#e8ece8]">Need custom build instructions or having installation issues?</h3>
         <p className="text-sm text-[#9ba69e] max-w-xl mx-auto">
-          We are here to help. Reach out directly to the founder for installation assistance, bug reports, or feature requests.
+          We are here to help. Reach out directly to us for installation assistance, bug reports, or feature requests.
         </p>
         <button
           onClick={() => setCurrentPage('contact')}
           className="inline-flex items-center gap-2 rounded-xl bg-[#c3ed9b] px-5 py-2.5 text-xs font-bold text-[#172213] hover:brightness-105 transition"
         >
-          <span>Contact the Founder</span>
+          <span>Contact Us</span>
         </button>
       </div>
 

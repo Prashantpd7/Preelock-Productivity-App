@@ -48,7 +48,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
   };
 
   const copyEmail = () => {
-    navigator.clipboard.writeText('founder@preelock.com');
+    navigator.clipboard.writeText('support@preelock.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -58,7 +58,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\nCategory: ${formData.category}\n\nMessage:\n${formData.message}`
     );
-    window.location.href = `mailto:founder@preelock.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:support@preelock.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -68,10 +68,10 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       <div className="text-center space-y-4 max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 rounded-full bg-[#c3ed9b]/10 px-3.5 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
           <Mail className="h-3.5 w-3.5 text-[#c3ed9b]" />
-          <span>Direct Founder Line</span>
+          <span>Direct Line</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold text-[#e8ece8] tracking-tight">
-          Contact the Founder
+          Contact Us
         </h1>
         <p className="text-base text-[#9ba69e] leading-relaxed">
           Have an idea, found a bug, or want to contribute? I love hearing from users and fellow builders. Every message gets a personal reply.
@@ -85,7 +85,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           <div className="space-y-1">
             <h2 className="text-xl font-bold text-[#e8ece8]">Send a Direct Message</h2>
             <p className="text-xs text-[#9ba69e]">
-              Fill out the form below to deliver your note straight to the founder's inbox.
+              Fill out the form below to deliver your note straight to our inbox.
             </p>
           </div>
 
@@ -171,7 +171,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                   <option value="Bug Report">🐛 Bug Report / Issue</option>
                   <option value="Platform & Installation">💻 Platform & Installation Help</option>
                   <option value="Open-Source Collaboration">🤝 Open-Source Collaboration</option>
-                  <option value="General Founder Note">☕ General Founder Note</option>
+                  <option value="General Note">☕ General Note</option>
                 </select>
               </div>
 
@@ -219,7 +219,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    <span>Send Message to Founder</span>
+                    <span>Send Message</span>
                   </>
                 )}
               </button>
@@ -227,22 +227,22 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
           )}
         </div>
 
-        {/* Right Col: Founder Information & Links (5 cols) */}
+        {/* Right Col: Contact Information & Links (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           
-          {/* Founder Profile Card */}
+          {/* Contact Profile Card */}
           <div className="rounded-2xl border border-[#2b302c] bg-[#191c1a] p-6 space-y-5">
             <div className="flex items-center gap-4">
               <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[#242a25] border border-[#2b302c] overflow-hidden">
                 <img 
                   src="/assets/preelock-logo.png" 
-                  alt="Founder Avatar" 
+                  alt="Creator Avatar" 
                   className="h-10 w-10 object-contain"
                 />
               </div>
               <div>
                 <h3 className="text-base font-bold text-[#e8ece8]">Prashant</h3>
-                <p className="text-xs text-[#c3ed9b]">Founder & Creator of Preelock</p>
+                <p className="text-xs text-[#c3ed9b]">Creator of Preelock</p>
                 <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#9ba69e]">
                   <Clock className="h-3 w-3 text-[#c3ed9b]" />
                   <span>Responds usually within 24 hours</span>
@@ -256,9 +256,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
             {/* Email Address with Copy Button */}
             <div className="rounded-xl bg-[#141715] p-3 border border-[#2b302c] space-y-1">
-              <div className="text-[11px] text-[#9ba69e] font-medium">Founder Email:</div>
+              <div className="text-[11px] text-[#9ba69e] font-medium">Contact Email:</div>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-semibold text-[#e8ece8]">founder@preelock.com</span>
+                <span className="text-xs font-mono font-semibold text-[#e8ece8]">support@preelock.com</span>
                 <button
                   onClick={copyEmail}
                   className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#c3ed9b] hover:underline"

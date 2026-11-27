@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               {/* Image content inside the bordered window */}
               <div className="bg-[#101211] rounded-b-xl overflow-hidden">
-                <img src="/assets/app-preview.webp" alt="Preelock App" className="w-full block" />
+                <img src="/assets/preelock-focus-session.png" alt="Preelock App" className="w-full block" />
               </div>
             </div>
           </div>

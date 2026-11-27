@@ -53,7 +53,7 @@ const AnimatedNumber: React.FC = () => {
     return () => obs.disconnect();
   }, [done]);
   return (
-    <div ref={ref} className="text-center py-24 md:py-32">
+    <div ref={ref} className="text-center py-12 md:py-16">
       <div className="font-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tight text-[#e8ece8]">
         {value.toLocaleString()}<span className="text-[#c3ed9b]">+</span>
       </div>

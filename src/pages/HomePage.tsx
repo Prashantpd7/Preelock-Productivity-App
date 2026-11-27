@@ -99,7 +99,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           
           {/* Screen Forge-style Giant Bold Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#e8ece8] leading-[1.08]">
-            The focus & screen time app built for indie builders who ship fast
+             Make your laptop a distraction-free workspace
           </h1>
 
           {/* Subtitle */}

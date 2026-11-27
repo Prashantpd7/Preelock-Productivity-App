@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Menu, X, Shield, Star } from 'lucide-react';
+import { Download, Menu, X, Shield } from 'lucide-react';
 import { Page } from '../types';
 import { GithubIcon } from './Icons';
 
@@ -55,17 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
             <Shield className="h-5 w-5 text-[#c3ed9b] hidden" id="fallback-icon" />
           </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold tracking-tight text-[#e8ece8]">Preelock</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#c3ed9b]/10 px-2 py-0.5 text-[10px] font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
-                v0.5.4
-              </span>
-            </div>
-            <span className="text-[11px] font-medium text-[#9ba69e] -mt-1 hidden sm:block">
-              Local-First Focus
-            </span>
-          </div>
+          <span className="text-lg font-bold tracking-tight text-[#e8ece8]">Preelock</span>
         </div>
 
         {/* Desktop Navigation Links */}
@@ -121,27 +111,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'text-[#9ba69e] hover:text-[#e8ece8] hover:bg-[#191c1a]'
             }`}
           >
-            Contact Founder
+            Contact
           </button>
         </nav>
 
         {/* Right Action Buttons */}
         <div className="hidden sm:flex items-center gap-3">
-          {/* GitHub Star Button */}
-          <a
-            href="https://github.com/Prashantpd7/Preelock"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-[#2b302c] bg-[#191c1a] px-3.5 py-2 text-xs font-semibold text-[#e8ece8] hover:border-[#3e4740] hover:bg-[#242a25] transition"
-          >
-            <GithubIcon className="h-4 w-4 text-[#9ba69e]" />
-            <span>Star</span>
-            <span className="flex items-center gap-1 rounded bg-[#2b302c] px-1.5 py-0.5 text-[10px] text-[#c3ed9b]">
-              <Star className="h-2.5 w-2.5 fill-[#c3ed9b]" />
-              Repo
-            </span>
-          </a>
-
           {/* Download CTA Button */}
           <button
             onClick={() => handleNavClick('download')}
@@ -210,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               currentPage === 'contact' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
             }`}
           >
-            Contact Founder
+            Contact
           </button>
           <div className="pt-2 border-t border-[#2b302c] flex gap-2">
             <a

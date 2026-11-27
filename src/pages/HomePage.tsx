@@ -285,14 +285,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {/* Right: Actual App Screenshot or UI Details */}
                   <div className="md:col-span-7 space-y-4">
                     <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-4 overflow-hidden relative group">
-                      <img 
-                        src="/assets/app-preview.png" 
-                        alt="Preelock Desktop Application Dashboard" 
-                        className="w-full h-auto rounded-lg object-cover max-h-[340px] shadow-lg transition duration-300 group-hover:scale-[1.01]"
-                        onError={(e) => {
-                          (e.target as HTMLElement).style.display = 'none';
-                        }}
-                      />
+                      <div className="w-full max-h-[340px] rounded-lg bg-[#101211]" />
                       <div className="pt-3 flex items-center justify-between text-xs text-[#9ba69e]">
                         <span>Full macOS & Windows native UI</span>
                         <span className="text-[#c3ed9b] font-medium">Zero Telemetry • SQLite Powered</span>
@@ -452,11 +445,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="relative aspect-video w-full flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[#191c1a] to-[#101211]">
               
               <div className="absolute inset-0 opacity-20 pointer-events-none">
-                <img 
-                  src="/assets/app-preview.png" 
-                  alt="Preelock Video Backdrop" 
-                  className="w-full h-full object-cover blur-sm"
-                />
               </div>
 
               {/* Play Button Trigger */}

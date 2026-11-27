@@ -204,27 +204,6 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
                   </div>
                 </div>
 
-                {/* SHA-256 Checksum Snippet */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px] text-[#9ba69e]">
-                    <span>SHA-256 Checksum:</span>
-                    <button
-                      onClick={() => copyToClipboard(p.sha256, p.id)}
-                      className="text-[#c3ed9b] hover:underline flex items-center gap-1"
-                    >
-                      {copiedHash === p.id ? (
-                        <>
-                          <Check className="h-3 w-3" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          <span>Copy Hash</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
                   <div className="rounded bg-[#101211] px-2.5 py-1.5 text-[10px] font-mono text-[#9ba69e] truncate border border-[#2b302c]/40">
                     {p.sha256}
                   </div>

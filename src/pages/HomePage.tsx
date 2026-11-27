@@ -411,10 +411,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center space-y-8">
           
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#c3ed9b]/10 px-3 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
-              <Play className="h-3 w-3 fill-[#c3ed9b]" />
-              <span>Video & Media Walkthrough</span>
-            </div>
+            
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#e8ece8] tracking-tight">
               See Preelock in Action
             </h2>
@@ -612,10 +609,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================= */}
       <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#c3ed9b]/10 px-3 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
-            <Zap className="h-3.5 w-3.5 text-[#c3ed9b]" />
-            <span>Supercharged Flow State</span>
-          </div>
+          
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#e8ece8] tracking-tight">
             Engineered to Make Distractions Impossible
           </h2>
@@ -702,9 +696,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-5xl mx-auto space-y-12">
           
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#c3ed9b]/10 px-3 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
-              <span>Architectural Integrity</span>
-            </div>
+            
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#e8ece8] tracking-tight">
               Preelock vs Typical Cloud Focus Apps
             </h2>
@@ -783,9 +775,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================= */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center space-y-3 mb-14">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#c3ed9b]/10 px-3 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
-            <span>Built For Makers</span>
-          </div>
+          
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#e8ece8] tracking-tight">
             Loved by Builders Who Ship
           </h2>

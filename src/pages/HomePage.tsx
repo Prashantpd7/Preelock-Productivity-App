@@ -165,7 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           </div>
           <div className="flex items-center justify-center">
-            <img src="/assets/app-preview.png" alt="Preelock App" className="w-full max-w-md rounded-2xl shadow-2xl" />
+            <img src="/assets/app-preview.webp" alt="Preelock App" className="w-full rounded-2xl shadow-2xl" />
           </div>
         </div>
 

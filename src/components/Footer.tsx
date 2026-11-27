@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page } from '../types';
-import { ExternalLink, Mail, Linkedin, Download } from 'lucide-react';
+import { ExternalLink, Mail, Download } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 interface FooterProps {
@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
   return (
     <footer className="border-t border-[#2b302c] bg-[#141715] text-[#9ba69e] pt-16 pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#2b302c]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#2b302c]">
           
           {/* Col 1 & 2: Brand Info */}
           <div className="lg:col-span-2 space-y-4">
@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-2 text-xs">
               <a
-                href="https://github.com/Prashantpd7/Preelock"
+                href="https://github.com/Prashantpd7/Preelock-Productivity-App"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[#9ba69e] hover:text-[#c3ed9b] transition"
@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[#9ba69e] hover:text-[#c3ed9b] transition"
               >
-                <Linkedin className="h-4 w-4" />
+                <ExternalLink className="h-4 w-4" />
                 LinkedIn
               </a>
 
@@ -176,67 +176,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
             </ul>
           </div>
 
-          {/* Col 5: Open Source & Contact */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#e8ece8]">Community</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <button
-                  onClick={() => navigateTo('contact')}
-                  className="hover:text-[#c3ed9b] transition flex items-center gap-1"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#c3ed9b]" />
-                  <span>Contact</span>
-                </button>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Prashantpd7/Preelock"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#c3ed9b] transition inline-flex items-center gap-1"
-                >
-                  <span>Source Code</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Prashantpd7/Preelock/issues"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#c3ed9b] transition inline-flex items-center gap-1"
-                >
-                  <span>Report Bug / Issue</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Prashantpd7/Preelock/blob/main/CHANGELOG.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#c3ed9b] transition inline-flex items-center gap-1"
-                >
-                  <span>Changelog</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/Prashantpd7/Preelock/blob/main/SECURITY.md"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#c3ed9b] transition inline-flex items-center gap-1"
-                >
-                  <span>Security & Privacy</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-            </ul>
-          </div>
-
-        </div>
+           </div>
 
         {/* Bottom Legal & Credits */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9ba69e]/80">

@@ -167,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <div className="pt-2 border-t border-[#2b302c] flex gap-2">
             <a
-              href="https://github.com/Prashantpd7/Preelock"
+              href="https://github.com/Prashantpd7/Preelock-Productivity-App"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-[#2b302c] bg-[#191c1a] py-2 text-xs font-semibold text-[#e8ece8]"

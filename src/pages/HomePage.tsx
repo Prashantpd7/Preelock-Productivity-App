@@ -95,7 +95,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 1. HERO SECTION (Screen Forge Aesthetic)                  */}
       {/* ========================================================= */}
       <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
           <div className="space-y-6 text-left">
           
           {/* Screen Forge-style Giant Bold Headline */}

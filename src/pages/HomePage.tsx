@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Page } from '../types';
 import {
   Download,
@@ -13,7 +13,6 @@ import {
   ChevronDown,
   ChevronUp,
   Play,
-  ArrowRight,
   ExternalLink,
   Cpu,
   Flame,
@@ -25,24 +24,51 @@ interface HomePageProps {
   onSelectDownloadPlatform?: (platformId: string) => void;
 }
 
+const AnimatedNumber: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [value, setValue] = useState(0);
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && !done) {
+          setDone(true);
+          const target = 47663;
+          const duration = 2000;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const t = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            setValue(Math.floor(eased * target));
+            if (t < 1) requestAnimationFrame(tick);
+            else setValue(target);
+          };
+          requestAnimationFrame(tick);
+        }
+      });
+    }, { threshold: 0.3 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [done]);
+  return (
+    <div ref={ref} className="text-center py-24 md:py-32">
+      <div className="font-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tight text-[#e8ece8]">
+        {value.toLocaleString()}<span className="text-[#c3ed9b]">+</span>
+      </div>
+      <p className="mt-4 text-sm sm:text-base text-[#9ba69e]">adult domains blocked out of the box</p>
+    </div>
+  );
+};
+
 export const HomePage: React.FC<HomePageProps> = ({
   setCurrentPage,
   onSelectDownloadPlatform,
 }) => {
-  // OS Detection
-  const [detectedOS, setDetectedOS] = useState<'mac-silicon' | 'windows' | 'mac-intel'>('mac-silicon');
   const [mockupTab, setMockupTab] = useState<'sessions' | 'blocker' | 'analytics' | 'adult'>('sessions');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
-
-  useEffect(() => {
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    if (userAgent.includes('win')) {
-      setDetectedOS('windows');
-    } else if (userAgent.includes('mac')) {
-      setDetectedOS('mac-silicon');
-    }
-  }, []);
 
   const handleDownloadClick = (platformId: string) => {
     if (onSelectDownloadPlatform) {
@@ -101,61 +127,6 @@ export const HomePage: React.FC<HomePageProps> = ({
              Everything you need to focus, blocking, Pomodoro and screen time, free on your PC. No account, no cloud, no tracking. Your data stays yours.
           </p>
 
-          {/* Screen Forge-style OS Quick-Download Widget Card */}
-          <div className="pt-4 flex flex-col items-center">
-            <div className="inline-flex items-center justify-between gap-4 sm:gap-8 rounded-2xl border border-[#2b302c] bg-[#191c1a] p-3 sm:p-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur transition hover:border-[#3e4740]">
-              
-              {/* Platform Info */}
-              <div className="flex items-center gap-3 text-left pl-2">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#242a25] border border-[#2b302c] text-[#c3ed9b]">
-                  {detectedOS.includes('mac') ? (
-                    <AppleIcon className="h-6 w-6" />
-                  ) : (
-                    <WindowsIcon className="h-6 w-6" />
-                  )}
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-[#e8ece8]">
-                      {detectedOS === 'windows' ? 'Windows 10 / 11' : 'macOS'}
-                    </span>
-                    <span className="rounded bg-[#2b302c] px-1.5 py-0.5 text-[10px] font-semibold text-[#c3ed9b]">
-                      v0.5.4
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#9ba69e]">
-                    {detectedOS === 'mac-silicon'
-                      ? 'Apple Silicon (arm64) • macOS 12+'
-                      : detectedOS === 'mac-intel'
-                      ? 'Intel (x86_64) • macOS 12+'
-                      : '64-bit Installer (.exe)'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Action Button */}
-              <button
-                onClick={() => handleDownloadClick(detectedOS)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#c3ed9b] px-5 py-3 text-sm font-bold text-[#172213] shadow-[0_0_24px_rgba(195,237,155,0.25)] hover:brightness-105 active:translate-y-px transition"
-              >
-                <span>Download</span>
-                <Download className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Sub-links for other platforms */}
-            <div className="pt-3 text-xs text-[#9ba69e] flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-              <span>Not on {detectedOS.includes('mac') ? 'macOS' : 'Windows'}?</span>
-              <button
-                onClick={() => setCurrentPage('download')}
-                className="font-medium text-[#c3ed9b] hover:underline inline-flex items-center gap-1"
-              >
-                <span>See Apple Silicon, Intel Mac, Windows, Chrome Extension & Microsoft Store</span>
-                <ArrowRight className="h-3 w-3" />
-              </button>
-            </div>
-          </div>
-
           </div>
           <div className="flex items-center justify-center">
             {/* macOS-style window chrome — border + traffic lights only (no text/badge/tabs) */}
@@ -173,6 +144,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
         </div>
+
+        <AnimatedNumber />
 
         {/* ========================================================= */}
         {/* 2. HERO APP SHOWCASE WINDOW (Screen Forge Window Mockup)  */}

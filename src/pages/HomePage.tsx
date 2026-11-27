@@ -104,11 +104,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {/* Subtitle */}
           <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl text-[#9ba69e] leading-relaxed font-normal">
-            Hardcore app & website blocking, Pomodoro focus sessions, and private screen time metrics.
-            All in one free desktop app.{' '}
-            <span className="font-semibold text-[#e8ece8]">
-              Free for commercial use, no account, no cloud, no telemetry.
-            </span>
+             Everything you need to focus, blocking, Pomodoro and screen time, free on your PC. No account, no cloud, no tracking. Your data stays yours.
           </p>
 
           {/* Screen Forge-style OS Quick-Download Widget Card */}

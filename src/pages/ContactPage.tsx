@@ -4,14 +4,9 @@ import {
   Mail,
   Send,
   CheckCircle2,
-  Copy,
-  Check,
   ExternalLink,
-  Clock,
-  ShieldCheck,
-  Terminal
+  Linkedin,
 } from 'lucide-react';
-import { GithubIcon } from '../components/Icons';
 
 interface ContactPageProps {
   setCurrentPage: (page: Page) => void;
@@ -27,7 +22,6 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
   });
 
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const handleInputChange = (
@@ -47,45 +41,65 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
     }, 800);
   };
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText('support@preelock.com');
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
   const openMailto = () => {
     const subject = encodeURIComponent(`[Preelock ${formData.category}] ${formData.subject || 'Inquiry'}`);
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\nCategory: ${formData.category}\n\nMessage:\n${formData.message}`
     );
-    window.location.href = `mailto:support@preelock.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:prashantdwivedi2112@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
-    <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-16">
+    <div className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto space-y-10">
       
       {/* Header */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#c3ed9b]/10 px-3.5 py-1 text-xs font-semibold text-[#c3ed9b] border border-[#c3ed9b]/25">
-          <Mail className="h-3.5 w-3.5 text-[#c3ed9b]" />
-          <span>Direct Line</span>
-        </div>
+
         <h1 className="text-4xl sm:text-5xl font-extrabold text-[#e8ece8] tracking-tight">
           Contact Us
         </h1>
         <p className="text-base text-[#9ba69e] leading-relaxed">
-          Have an idea, found a bug, or want to contribute? I love hearing from users and fellow builders. Every message gets a personal reply.
+          Have an idea, found a bug, or want to contribute? I'd love to hear from you.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
+        <a
+          href="mailto:prashantdwivedi2112@gmail.com"
+          className="flex min-w-0 items-center gap-3 rounded-2xl border border-[#2b302c] bg-[#191c1a] p-4 transition hover:border-[#c3ed9b]/50"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c3ed9b]/10 text-[#c3ed9b]">
+            <Mail className="h-5 w-5" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-xs font-semibold text-[#e8ece8]">Email Prashant</span>
+            <span className="block break-all text-[11px] text-[#9ba69e]">prashantdwivedi2112@gmail.com</span>
+          </span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/prashantpd7/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-w-0 items-center gap-3 rounded-2xl border border-[#2b302c] bg-[#191c1a] p-4 transition hover:border-[#c3ed9b]/50"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#c3ed9b]/10 text-[#c3ed9b]">
+            <Linkedin className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-semibold text-[#e8ece8]">Connect on LinkedIn</span>
+            <span className="block truncate text-[11px] text-[#9ba69e]">linkedin.com/in/prashantpd7</span>
+          </span>
+          <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#9ba69e]" />
+        </a>
+      </div>
         
-        {/* Left Col: Contact Form (7 cols) */}
-        <div className="lg:col-span-7 rounded-2xl border border-[#2b302c] bg-[#191c1a] p-6 sm:p-8 space-y-6">
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="rounded-2xl border border-[#2b302c] bg-[#191c1a] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
             <h2 className="text-xl font-bold text-[#e8ece8]">Send a Direct Message</h2>
             <p className="text-xs text-[#9ba69e]">
-              Fill out the form below to deliver your note straight to our inbox.
+              Fill out the form below to prepare a message, or contact me directly using the links above.
             </p>
           </div>
 
@@ -96,7 +110,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
               </div>
               <h3 className="text-lg font-bold text-[#e8ece8]">Message Prepared!</h3>
               <p className="text-xs sm:text-sm text-[#9ba69e] max-w-md mx-auto leading-relaxed">
-                Thank you, <span className="font-semibold text-[#e8ece8]">{formData.name || 'Friend'}</span>! Your note has been received. You can also send it directly through your mail app below.
+                Thank you, <span className="font-semibold text-[#e8ece8]">{formData.name || 'Friend'}</span>! Your message is ready. Use the button below to send it through your mail app.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <button
@@ -225,114 +239,6 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
               </button>
             </form>
           )}
-        </div>
-
-        {/* Right Col: Contact Information & Links (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
-          
-          {/* Contact Profile Card */}
-          <div className="rounded-2xl border border-[#2b302c] bg-[#191c1a] p-6 space-y-5">
-            <div className="flex items-center gap-4">
-              <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[#242a25] border border-[#2b302c] overflow-hidden">
-                <img 
-                  src="/assets/preelock-logo.png" 
-                  alt="Creator Avatar" 
-                  className="h-10 w-10 object-contain"
-                />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-[#e8ece8]">Prashant</h3>
-                <p className="text-xs text-[#c3ed9b]">Creator of Preelock</p>
-                <div className="flex items-center gap-1.5 mt-1 text-[11px] text-[#9ba69e]">
-                  <Clock className="h-3 w-3 text-[#c3ed9b]" />
-                  <span>Responds usually within 24 hours</span>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-xs text-[#9ba69e] leading-relaxed border-t border-[#2b302c]/60 pt-4">
-              "I built Preelock because modern productivity tools are too easy to bypass and upload too much private data to cloud servers. I welcome all feedback, bug reports, and discussions from the community!"
-            </p>
-
-            {/* Email Address with Copy Button */}
-            <div className="rounded-xl bg-[#141715] p-3 border border-[#2b302c] space-y-1">
-              <div className="text-[11px] text-[#9ba69e] font-medium">Contact Email:</div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-semibold text-[#e8ece8]">support@preelock.com</span>
-                <button
-                  onClick={copyEmail}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#c3ed9b] hover:underline"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-3 w-3" />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-              <p className="text-[10px] text-[#9ba69e]/70 pt-1">
-                (You can update this placeholder with your personal email address anytime)
-              </p>
-            </div>
-          </div>
-
-          {/* Direct Community & Links Card */}
-          <div className="rounded-2xl border border-[#2b302c] bg-[#191c1a] p-6 space-y-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#e8ece8]">
-              Connect & Collaborate
-            </h4>
-
-            <div className="space-y-2.5">
-              <a
-                href="https://github.com/Prashantpd7/Preelock"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl bg-[#141715] p-3 border border-[#2b302c] hover:border-[#c3ed9b]/50 transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <GithubIcon className="h-4 w-4 text-[#c3ed9b]" />
-                  <div>
-                    <div className="text-xs font-semibold text-[#e8ece8]">GitHub Profile & Repos</div>
-                    <div className="text-[10px] text-[#9ba69e]">@Prashantpd7</div>
-                  </div>
-                </div>
-                <ExternalLink className="h-3.5 w-3.5 text-[#9ba69e] group-hover:text-[#c3ed9b] transition" />
-              </a>
-
-              <a
-                href="https://github.com/Prashantpd7/Preelock/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl bg-[#141715] p-3 border border-[#2b302c] hover:border-[#c3ed9b]/50 transition group"
-              >
-                <div className="flex items-center gap-3">
-                  <Terminal className="h-4 w-4 text-[#c3ed9b]" />
-                  <div>
-                    <div className="text-xs font-semibold text-[#e8ece8]">Issue & Bug Tracker</div>
-                    <div className="text-[10px] text-[#9ba69e]">Submit feature requests & bugs</div>
-                  </div>
-                </div>
-                <ExternalLink className="h-3.5 w-3.5 text-[#9ba69e] group-hover:text-[#c3ed9b] transition" />
-              </a>
-
-              <div className="rounded-xl bg-[#141715] p-3 border border-[#2b302c] space-y-1">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#e8ece8]">
-                  <ShieldCheck className="h-4 w-4 text-[#c3ed9b]" />
-                  <span>Privacy Guarantee</span>
-                </div>
-                <p className="text-[11px] text-[#9ba69e] leading-relaxed">
-                  Your contact details are strictly confidential and will never be shared or added to any marketing lists.
-                </p>
-              </div>
-            </div>
-          </div>
-
         </div>
 
       </div>

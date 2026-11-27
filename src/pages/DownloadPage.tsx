@@ -18,9 +18,8 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
   const [downloadInitiated, setDownloadInitiated] = useState<string | null>(null);
   const [activeGuideTab, setActiveGuideTab] = useState<'mac' | 'windows' | 'extension'>('mac');
 
-  const handleDownload = (platformName: string, downloadUrl: string) => {
+  const notifyDownloadInitiated = (platformName: string) => {
     setDownloadInitiated(platformName);
-    window.open(downloadUrl, '_blank');
     setTimeout(() => setDownloadInitiated(null), 4000);
   };
 
@@ -34,6 +33,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
       requirements: 'Windows 10 (17763.0+) or Windows 11',
       filename: 'Prashantpd7.Preelock (MSIX)',
       downloadUrl: 'https://apps.microsoft.com/detail/9mszq1bg05p6?ocid=webpdpshare',
+      directDownload: false,
       icon: 'store',
       description: 'Official verified package from the Microsoft Store with seamless background auto-updates and sandboxed permissions.',
     },
@@ -46,6 +46,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
       requirements: 'Google Chrome, Brave, Microsoft Edge, Arc, Chromium',
       filename: 'Chrome Web Store',
       downloadUrl: 'https://chromewebstore.google.com/detail/pfdhedjbablcphabdakgmdkiijddhepd?utm_source=item-share-cb',
+      directDownload: false,
       icon: 'chrome',
       description: 'Syncs website blocking and focus mode status across all Chromium tabs. Pairs with the desktop app via localhost:47832.',
     },
@@ -54,10 +55,11 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
       name: 'macOS (Apple Silicon)',
       arch: 'ARM64 (M1 / M2 / M3 / M4 / M5)',
       version: 'v0.5.4',
-      size: '14.2 MB',
+      size: '7.1 MB',
       requirements: 'macOS 12.0 (Monterey) through macOS 15+ (Sequoia)',
-      filename: 'Preelock-0.5.4-aarch64.dmg',
-      downloadUrl: 'https://github.com/Prashantpd7/Preelock/releases/download/v0.5.4/Preelock_0.5.4_aarch64.dmg',
+      filename: 'Preelock-macOS-Apple-Silicon.dmg',
+      downloadUrl: '/downloads/Preelock-macOS-Apple-Silicon.dmg',
+      directDownload: true,
       icon: 'apple',
       description: 'Native ARM64 build compiled for Apple Silicon. Provides maximum battery life and instant startup.',
     },
@@ -66,10 +68,11 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
       name: 'macOS (Intel)',
       arch: 'x86_64',
       version: 'v0.5.4',
-      size: '16.8 MB',
+      size: '7.5 MB',
       requirements: 'macOS 12.0 (Monterey) or later on Intel Macs',
-      filename: 'Preelock-0.5.4-x64.dmg',
-      downloadUrl: 'https://github.com/Prashantpd7/Preelock/releases/download/v0.5.4/Preelock_0.5.4_x64.dmg',
+      filename: 'Preelock-macOS-Intel.dmg',
+      downloadUrl: '/downloads/Preelock-macOS-Intel.dmg',
+      directDownload: true,
       icon: 'apple',
       description: 'Optimized build for Intel-based Macs. Features identical strict focus and distraction blocking capabilities.',
     },
@@ -78,10 +81,11 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
       name: 'Windows 10 / 11',
       arch: '64-bit (x86_64)',
       version: 'v0.5.4',
-      size: '18.5 MB',
+      size: '4.6 MB',
       requirements: 'Windows 10 (21H2+) or Windows 11 with WebView2',
-      filename: 'Preelock-0.5.4-setup.exe',
-      downloadUrl: 'https://github.com/Prashantpd7/Preelock/releases/download/v0.5.4/Preelock_0.5.4_x64-setup.exe',
+      filename: 'Preelock-Windows-Setup.exe',
+      downloadUrl: '/downloads/Preelock-Windows-Setup.exe',
+      directDownload: true,
       icon: 'windows',
       description: 'Standard desktop setup for Windows. Configures background task scheduler and registry integration automatically.',
     },
@@ -168,8 +172,12 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
 
               {/* Action Buttons */}
               <div className="pt-6 space-y-2">
-                <button
-                  onClick={() => handleDownload(p.name, p.downloadUrl)}
+                <a
+                  href={p.downloadUrl}
+                  target={p.directDownload ? undefined : '_blank'}
+                  rel={p.directDownload ? undefined : 'noopener noreferrer'}
+                  download={p.directDownload ? p.filename : undefined}
+                  onClick={() => notifyDownloadInitiated(p.name)}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition bg-[#242a25] text-[#e8ece8] border border-[#2b302c] hover:border-[#c3ed9b]/50 hover:bg-[#2c332d]"
                 >
                   <Download className="h-4 w-4" />
@@ -180,7 +188,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
                       ? 'Get Preelock from the Microsoft Store'
                       : `Download ${p.filename.split('.').pop()?.toUpperCase()}`}
                   </span>
-                </button>
+                </a>
               </div>
 
             </div>
@@ -260,7 +268,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({
             <div className="rounded-xl bg-[#191c1a] p-4 border border-[#2b302c] space-y-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#c3ed9b]/20 text-[#c3ed9b] font-bold">1</span>
               <h4 className="text-sm font-bold text-[#e8ece8]">Run the Installer</h4>
-              <p>Launch <code>Preelock-0.5.4-setup.exe</code> or install directly through the Microsoft Store. If Windows SmartScreen appears, click "More Info" then "Run Anyway".</p>
+              <p>Launch <code>Preelock-Windows-Setup.exe</code> or install directly through the Microsoft Store. If Windows SmartScreen appears, click "More Info" then "Run Anyway".</p>
             </div>
             <div className="rounded-xl bg-[#191c1a] p-4 border border-[#2b302c] space-y-2">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#c3ed9b]/20 text-[#c3ed9b] font-bold">2</span>

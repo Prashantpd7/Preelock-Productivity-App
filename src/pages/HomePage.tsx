@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Page } from '../types';
 import {
   Download,
@@ -23,44 +23,6 @@ interface HomePageProps {
   setCurrentPage: (page: Page) => void;
   onSelectDownloadPlatform?: (platformId: string) => void;
 }
-
-const AnimatedNumber: React.FC = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [value, setValue] = useState(0);
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting && !done) {
-          setDone(true);
-          const target = 47663;
-          const duration = 2000;
-          const start = performance.now();
-          const tick = (now: number) => {
-            const t = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - t, 3);
-            setValue(Math.floor(eased * target));
-            if (t < 1) requestAnimationFrame(tick);
-            else setValue(target);
-          };
-          requestAnimationFrame(tick);
-        }
-      });
-    }, { threshold: 0.3 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [done]);
-  return (
-    <div ref={ref} className="text-center py-12 md:py-16">
-      <div className="font-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tight text-[#e8ece8]">
-        {value.toLocaleString()}<span className="text-[#c3ed9b]">+</span>
-      </div>
-      <p className="mt-4 text-sm sm:text-base text-[#9ba69e]">adult domains blocked out of the box</p>
-    </div>
-  );
-};
 
 export const HomePage: React.FC<HomePageProps> = ({
   setCurrentPage,
@@ -385,7 +347,22 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
         </div>
-        <AnimatedNumber />
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 py-8">
+          <button
+            onClick={() => setCurrentPage('download')}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#c3ed9b] px-6 py-3.5 text-sm font-bold text-[#172213] shadow-[0_0_24px_rgba(195,237,155,0.2)] transition hover:brightness-105"
+          >
+            <Download className="h-4 w-4" />
+            <span>View Downloads</span>
+          </button>
+          <button
+            onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2b302c] bg-[#141715] px-6 py-3.5 text-sm font-semibold text-[#e8ece8] transition hover:border-[#c3ed9b]/50 hover:bg-[#191c1a]"
+          >
+            <span>Learn About Preelock</span>
+            <ChevronDown className="h-4 w-4 text-[#c3ed9b]" />
+          </button>
+        </div>
       </section>
 
       {/* ========================================================================= */}
@@ -591,7 +568,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================= */}
       {/* 5. CORE FEATURES GRID                                     */}
       {/* ========================================================= */}
-      <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section id="features" className="scroll-mt-20 py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center space-y-4 mb-16">
           
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#e8ece8] tracking-tight">

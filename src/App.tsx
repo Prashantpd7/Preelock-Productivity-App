@@ -31,7 +31,7 @@ export function App() {
   const navigateTo = (page: Page) => {
     setCurrentPage(page);
     window.location.hash = `#/${page}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleSelectDownloadPlatform = (platformId: string) => {
@@ -40,7 +40,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#101211] text-[#e8ece8] selection:bg-[#c3ed9b]/30 selection:text-[#c3ed9b]">
+    <div className="min-h-screen flex flex-col text-[#e8ece8] selection:bg-[#c3ed9b]/30 selection:text-[#c3ed9b]">
+      {/* The site's ambient top glow comes from the body radial gradient in
+          index.css. The App root is intentionally NOT given a solid bg — a
+          solid background here would paint over the body gradient and the
+          glow would not be visible. */}
       {/* Sticky Navigation Bar */}
       <Navbar
         currentPage={currentPage}

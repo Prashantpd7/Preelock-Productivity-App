@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 100);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
 

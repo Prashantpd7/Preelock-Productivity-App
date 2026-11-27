@@ -27,7 +27,28 @@
 body {
   font-family: var(--font-sans);
   background-color: #101211;
-  background-image: radial-gradient(ellipse 120% 60% at 50% -10%, rgba(195, 237, 155, 0.35), rgba(16, 18, 17, 0) 65%);
+  /* Site-wide matcha-green ambient glow.
+     Stacked horizontal bands distributed across the upper ~50% of the
+     viewport so the lighting covers the writing/content area — not just
+     a tight halo under the navbar. Intensity decreases top -> bottom so
+     it tapers off naturally into the dark base. Two very soft side lobes
+     add a hint of asymmetry. Background attachment is fixed so the
+     layers stay locked to the viewport as the page scrolls. */
+  background-image:
+    /* Band 1 (y=0%) — brightest halo, just under the navbar */
+    radial-gradient(ellipse 72% 24% at 50% 0%, rgba(195, 237, 155, 0.32) 0%, rgba(195, 237, 155, 0.12) 45%, transparent 70%),
+    /* Band 2 (y=15%) — mid-upper spread */
+    radial-gradient(ellipse 76% 26% at 50% 15%, rgba(195, 237, 155, 0.20) 0%, rgba(195, 237, 155, 0.06) 50%, transparent 75%),
+    /* Band 3 (y=30%) — center spread */
+    radial-gradient(ellipse 82% 28% at 50% 30%, rgba(195, 237, 155, 0.13) 0%, rgba(195, 237, 155, 0.04) 50%, transparent 75%),
+    /* Band 4 (y=45%) — lower-upper softness, end of the lit area */
+    radial-gradient(ellipse 76% 24% at 50% 45%, rgba(195, 237, 155, 0.06) 0%, transparent 70%),
+    /* Subtle left accent (upper area, asymmetric depth) */
+    radial-gradient(ellipse 32% 24% at 14% 12%, rgba(195, 237, 155, 0.10) 0%, transparent 60%),
+    /* Subtle right accent (upper area, asymmetric depth) */
+    radial-gradient(ellipse 32% 24% at 86% 12%, rgba(195, 237, 155, 0.08) 0%, transparent 60%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: #e8ece8;
   min-height: 100vh;
 }
@@ -36,13 +57,15 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }
 
-/* Custom glow and backdrop effects */
+/* Custom glow and backdrop effects — local helpers that match the global toast.
+   Use these on individual sections if you want a stronger localized halo
+   without affecting the rest of the page. */
 .radial-glow {
-  background: radial-gradient(circle at 50% -20%, rgba(195, 237, 155, 0.12), rgba(16, 18, 17, 0) 70%);
+  background: radial-gradient(circle at 50% -20%, rgba(195, 237, 155, 0.18), rgba(16, 18, 17, 0) 70%);
 }
 
 .radial-glow-bottom {
-  background: radial-gradient(circle at 50% 120%, rgba(195, 237, 155, 0.08), rgba(16, 18, 17, 0) 70%);
+  background: radial-gradient(circle at 50% 120%, rgba(195, 237, 155, 0.10), rgba(16, 18, 17, 0) 70%);
 }
 
 .grid-bg {

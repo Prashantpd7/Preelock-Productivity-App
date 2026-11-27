@@ -80,16 +80,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="relative overflow-hidden">
-      {/* Top Background Glow */}
-      <div className="pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
-        <div 
-          className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#c3ed9b]/20 to-[#101211] opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
-          style={{
-            clipPath:
-              'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-          }}
-        />
-      </div>
+      {/* Page-level background is provided by the body radial glow in index.css
+          so the same warm top halo is consistent across all pages (home,
+          downloads, contact). No need for a per-page blob here. */}
 
       {/* ========================================================= */}
       {/* 1. HERO SECTION (Screen Forge Aesthetic)                  */}
@@ -165,7 +158,19 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           </div>
           <div className="flex items-center justify-center">
-            <img src="/assets/app-preview.webp" alt="Preelock App" className="w-full rounded-2xl shadow-2xl" />
+            {/* macOS-style window chrome — border + traffic lights only (no text/badge/tabs) */}
+            <div className="relative w-full rounded-2xl border border-[#9ba69e]/25 bg-[#141715] p-2 sm:p-3 shadow-[0_20px_70px_rgba(0,0,0,0.8)] overflow-hidden">
+              {/* Title bar — just the three traffic lights */}
+              <div className="flex h-9 items-center justify-start px-3 border-b border-[#9ba69e]/15 bg-[#191c1a]/90 rounded-t-xl">
+                <span className="h-3 w-3 rounded-full bg-[#ff5f56] inline-block"></span>
+                <span className="h-3 w-3 rounded-full bg-[#ffbd2e] inline-block ml-2"></span>
+                <span className="h-3 w-3 rounded-full bg-[#27c93f] inline-block ml-2"></span>
+              </div>
+              {/* Image content inside the bordered window */}
+              <div className="bg-[#101211] rounded-b-xl overflow-hidden">
+                <img src="/assets/app-preview.webp" alt="Preelock App" className="w-full block" />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -286,8 +291,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {/* Right: Actual App Screenshot or UI Details */}
                   <div className="md:col-span-7 space-y-4">
                     <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-4 overflow-hidden relative group">
-                      <div className="w-full max-h-[340px] rounded-lg bg-[#101211]" />
-                      <div className="pt-3 flex items-center justify-between text-xs text-[#9ba69e]">
+                      <img
+                        src="/assets/preelock-focus-session.png"
+                        alt="Preelock focus session setup on macOS"
+                        className="block h-auto max-h-[340px] w-full rounded-lg border border-[#2b302c] object-contain object-left-top"
+                      />
+                      <div className="pt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[#9ba69e]">
                         <span>Full macOS & Windows native UI</span>
                         <span className="text-[#c3ed9b] font-medium">Zero Telemetry • SQLite Powered</span>
                       </div>

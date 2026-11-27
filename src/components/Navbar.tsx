@@ -25,13 +25,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 100);
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     } else if (sectionId) {
       const el = document.getElementById(sectionId);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
 
@@ -58,38 +58,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="text-lg font-bold tracking-tight text-[#e8ece8]">Preelock</span>
         </div>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2 mx-auto">
           <button
-            onClick={() => handleNavClick('home', 'features')}
+            onClick={() => handleNavClick('home')}
             className={`px-3 py-1.5 text-sm font-medium transition rounded-md ${
               currentPage === 'home'
                 ? 'text-[#e8ece8] hover:text-[#c3ed9b] hover:bg-[#191c1a]'
                 : 'text-[#9ba69e] hover:text-[#e8ece8] hover:bg-[#191c1a]'
             }`}
           >
-            Features
-          </button>
-
-          <button
-            onClick={() => handleNavClick('home', 'demo-preview')}
-            className="px-3 py-1.5 text-sm font-medium text-[#9ba69e] hover:text-[#e8ece8] hover:bg-[#191c1a] transition rounded-md"
-          >
-            App Demo
-          </button>
-
-          <button
-            onClick={() => handleNavClick('home', 'why-local')}
-            className="px-3 py-1.5 text-sm font-medium text-[#9ba69e] hover:text-[#e8ece8] hover:bg-[#191c1a] transition rounded-md"
-          >
-            Why Local-First
-          </button>
-
-          <button
-            onClick={() => handleNavClick('home', 'faq')}
-            className="px-3 py-1.5 text-sm font-medium text-[#9ba69e] hover:text-[#e8ece8] hover:bg-[#191c1a] transition rounded-md"
-          >
-            FAQ
+            About
           </button>
 
           <button

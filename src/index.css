@@ -27,7 +27,7 @@
 body {
   font-family: var(--font-sans);
   background-color: #101211;
-  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(195, 237, 155, 0.18), transparent 70%);
+  background-image: radial-gradient(ellipse 120% 60% at 50% -10%, rgba(195, 237, 155, 0.35), rgba(16, 18, 17, 0) 65%);
   color: #e8ece8;
   min-height: 100vh;
 }

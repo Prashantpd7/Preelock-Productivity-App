@@ -94,8 +94,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================= */}
       {/* 1. HERO SECTION (Screen Forge Aesthetic)                  */}
       {/* ========================================================= */}
-      <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 px-4 sm:px-6 lg:px-8 text-center">
-        <div className="mx-auto max-w-4xl space-y-6">
+      <section className="relative pt-12 pb-20 md:pt-20 md:pb-32 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div className="space-y-6 text-left">
           
           {/* Screen Forge-style Giant Bold Headline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#e8ece8] leading-[1.08]">
@@ -162,6 +163,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
+          </div>
+          <div className="flex items-center justify-center">
+            <img src="/assets/app-preview.png" alt="Preelock App" className="w-full max-w-md rounded-2xl shadow-2xl" />
+          </div>
         </div>
 
         {/* ========================================================= */}

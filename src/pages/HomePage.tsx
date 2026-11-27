@@ -101,60 +101,8 @@ export const HomePage: React.FC<HomePageProps> = ({
              Everything you need to focus, blocking, Pomodoro and screen time, free on your PC. No account, no cloud, no tracking. Your data stays yours.
           </p>
 
-          {/* Screen Forge-style OS Quick-Download Widget Card */}
-          <div className="pt-4 flex flex-col items-center">
-            <div className="inline-flex items-center justify-between gap-4 sm:gap-8 rounded-2xl border border-[#2b302c] bg-[#191c1a] p-3 sm:p-4 shadow-[0_12px_40px_rgba(0,0,0,0.6)] backdrop-blur transition hover:border-[#3e4740]">
-              
-              {/* Platform Info */}
-              <div className="flex items-center gap-3 text-left pl-2">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#242a25] border border-[#2b302c] text-[#c3ed9b]">
-                  {detectedOS.includes('mac') ? (
-                    <AppleIcon className="h-6 w-6" />
-                  ) : (
-                    <WindowsIcon className="h-6 w-6" />
-                  )}
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-[#e8ece8]">
-                      {detectedOS === 'windows' ? 'Windows 10 / 11' : 'macOS'}
-                    </span>
-                    <span className="rounded bg-[#2b302c] px-1.5 py-0.5 text-[10px] font-semibold text-[#c3ed9b]">
-                      v0.5.4
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#9ba69e]">
-                    {detectedOS === 'mac-silicon'
-                      ? 'Apple Silicon (arm64) • macOS 12+'
-                      : detectedOS === 'mac-intel'
-                      ? 'Intel (x86_64) • macOS 12+'
-                      : '64-bit Installer (.exe)'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Action Button */}
-              <button
-                onClick={() => handleDownloadClick(detectedOS)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#c3ed9b] px-5 py-3 text-sm font-bold text-[#172213] shadow-[0_0_24px_rgba(195,237,155,0.25)] hover:brightness-105 active:translate-y-px transition"
-              >
-                <span>Download</span>
-                <Download className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Sub-links for other platforms */}
-            <div className="pt-3 text-xs text-[#9ba69e] flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-              <span>Not on {detectedOS.includes('mac') ? 'macOS' : 'Windows'}?</span>
-              <button
-                onClick={() => setCurrentPage('download')}
-                className="font-medium text-[#c3ed9b] hover:underline inline-flex items-center gap-1"
-              >
-                <span>See Apple Silicon, Intel Mac, Windows, Chrome Extension & Microsoft Store</span>
-                <ArrowRight className="h-3 w-3" />
-              </button>
-            </div>
           </div>
+        </div>
 
           </div>
           <div className="flex items-center justify-center">
@@ -168,7 +116,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               {/* Image content inside the bordered window */}
               <div className="bg-[#101211] rounded-b-xl overflow-hidden">
-                <img src="/assets/preelock-focus-session.png" alt="Preelock App" className="w-full block" />
+                <img
+                  src="/assets/preelock-app-overview.jpg"
+                  alt="Preelock app dashboard showing focus sessions and activity"
+                  className="w-full block"
+                />
               </div>
             </div>
           </div>

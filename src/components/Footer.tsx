@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page } from '../types';
-import { ExternalLink, Mail, Download } from 'lucide-react';
+import { ExternalLink, Mail, Linkedin, Download } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 interface FooterProps {
@@ -43,24 +43,34 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
               Engineered with strict app and website blocking, local SQLite storage, and zero telemetry.
             </p>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-2 text-xs">
               <a
                 href="https://github.com/Prashantpd7/Preelock"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2b302c] bg-[#191c1a] text-[#e8ece8] hover:text-[#c3ed9b] hover:border-[#3e4740] transition"
-                title="GitHub Repository"
+                className="inline-flex items-center gap-2 text-[#9ba69e] hover:text-[#c3ed9b] transition"
               >
                 <GithubIcon className="h-4 w-4" />
+                GitHub
               </a>
 
-              <button
-                onClick={() => navigateTo('contact')}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2b302c] bg-[#191c1a] text-[#e8ece8] hover:text-[#c3ed9b] hover:border-[#3e4740] transition"
-                title="Email Us"
+              <a
+                href="mailto:prashantdwivedi2112@gmail.com"
+                className="inline-flex items-center gap-2 text-[#9ba69e] hover:text-[#c3ed9b] transition"
               >
                 <Mail className="h-4 w-4" />
-              </button>
+                Email Prashant
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/prashantpd7/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[#9ba69e] hover:text-[#c3ed9b] transition"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
 
               <button
                 onClick={() => navigateTo('download')}

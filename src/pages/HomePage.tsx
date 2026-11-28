@@ -207,11 +207,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                   {/* Right: Actual App Screenshot or UI Details */}
                   <div className="lg:col-span-7">
-                    <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-3 overflow-hidden relative group">
-                      <img
-                        src="/assets/preelock-focus-session.png"
-                        alt="Preelock focus session setup on macOS"
-                        className="block h-auto max-h-[220px] w-full rounded-lg border border-[#2b302c] object-contain object-left-top"
+                    <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-3 overflow-hidden relative group shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
+                      <video
+                        src="/assets/Youtube%20blocking%20animation%20(online-video-cutter.com).mp4"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        aria-label="Preelock YouTube blocking demonstration"
+                        className="block aspect-video max-h-[220px] w-full rounded-lg border border-[#3a403c] bg-black object-contain"
                       />
                       <div className="pt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] sm:text-xs text-[#9ba69e]">
                         <span>Full macOS & Windows native UI</span>

@@ -9,6 +9,9 @@ import { ContactPage } from './pages/ContactPage';
 export function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
   const [selectedPlatform, setSelectedPlatform] = useState<string | undefined>();
+  // True while the user is scrolled to the home page's
+  // "See Preelock in Action" section — drives the Navbar's "About" glow.
+  const [aboutSectionInView, setAboutSectionInView] = useState(false);
 
   // Sync with browser hash for shareable URLs (#download, #contact, #home)
   useEffect(() => {
@@ -27,6 +30,15 @@ export function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  // Reset About highlight whenever the user leaves the Home page (so a stale
+  // "true" value doesn't survive going to Downloads/Contact and immediately
+  // glow the wrong nav item).
+  useEffect(() => {
+    if (currentPage !== 'home') {
+      setAboutSectionInView(false);
+    }
+  }, [currentPage]);
 
   const navigateTo = (page: Page) => {
     setCurrentPage(page);
@@ -49,6 +61,7 @@ export function App() {
       <Navbar
         currentPage={currentPage}
         setCurrentPage={navigateTo}
+        aboutSectionInView={aboutSectionInView}
       />
 
       {/* Main Page Content */}
@@ -57,6 +70,7 @@ export function App() {
           <HomePage
             setCurrentPage={navigateTo}
             onSelectDownloadPlatform={handleSelectDownloadPlatform}
+            onAboutSectionInView={setAboutSectionInView}
           />
         )}
 

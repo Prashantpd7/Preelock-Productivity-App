@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Page } from '../types';
 import {
   Download,
@@ -22,15 +22,40 @@ import { AppleIcon, WindowsIcon, ChromeIcon } from '../components/Icons';
 interface HomePageProps {
   setCurrentPage: (page: Page) => void;
   onSelectDownloadPlatform?: (platformId: string) => void;
+  onAboutSectionInView?: (inView: boolean) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
   setCurrentPage,
   onSelectDownloadPlatform,
+  onAboutSectionInView,
 }) => {
   const [mockupTab, setMockupTab] = useState<'sessions' | 'blocker' | 'analytics' | 'adult'>('sessions');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
+
+  // Track when the "See Preelock in Action" video section is in the viewport
+  // so the navbar's "About" item only glows while the user is looking at it.
+  const aboutSectionRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!onAboutSectionInView) return;
+    const el = aboutSectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onAboutSectionInView(entry.isIntersecting);
+      },
+      {
+        // Account for the sticky 64px navbar and bias the trigger zone
+        // toward the upper half so the highlight transitions a bit before
+        // the section is fully centered.
+        rootMargin: '-80px 0px -40% 0px',
+        threshold: 0,
+      }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [onAboutSectionInView]);
 
   const handleDownloadClick = (platformId: string) => {
     if (onSelectDownloadPlatform) {
@@ -373,7 +398,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================================= */}
       {/* 3. VIDEO / MEDIA SHOWCASE SECTION (Specially reserved for user assets)   */}
       {/* ========================================================================= */}
-      <section className="relative py-16 md:py-24 border-y border-[#2b302c] bg-[#141715]">
+      <section
+        ref={aboutSectionRef}
+        id="preelock-in-action"
+        className="relative py-16 md:py-24 border-y border-[#2b302c] bg-[#141715] scroll-mt-20"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center space-y-8">
           
           <div className="space-y-3">

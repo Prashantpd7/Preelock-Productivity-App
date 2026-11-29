@@ -7,11 +7,13 @@ interface NavbarProps {
   currentPage: Page;
   setCurrentPage: (page: Page) => void;
   onNavigateSection?: (sectionId: string) => void;
+  aboutSectionInView?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   setCurrentPage,
+  aboutSectionInView = false,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -59,11 +61,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         <nav className="hidden md:flex items-center gap-1 lg:gap-2 mx-auto">
+          {/* About — scrolls to the "See Preelock in Action" video section
+              on the Home page and only glows while that section is in view.
+              So landing on the hero (top) keeps this nav item neutral. */}
           <button
-            onClick={() => handleNavClick('home')}
+            onClick={() => handleNavClick('home', 'preelock-in-action')}
             className={`px-3 py-1.5 text-sm font-medium transition rounded-md ${
-              currentPage === 'home'
-                ? 'text-[#e8ece8] hover:text-[#c3ed9b] hover:bg-[#191c1a]'
+              currentPage === 'home' && aboutSectionInView
+                ? 'text-[#c3ed9b] bg-[#191c1a] border border-[#2b302c]'
                 : 'text-[#9ba69e] hover:text-[#e8ece8] hover:bg-[#191c1a]'
             }`}
           >

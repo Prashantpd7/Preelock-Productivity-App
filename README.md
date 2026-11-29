@@ -6,11 +6,11 @@
   <p><strong>Make room for your best work.</strong></p>
   <p>A local-first focus and screen-time companion for macOS and Windows.</p>
 
-  <a href="https://preelock.com/#/download">Download Preelock</a>
+  <a href="https://preelock.vercel.app/#/download">Download Preelock</a>
   &nbsp;·&nbsp;
-  <a href="https://preelock.com/#/install-guide">Installation guide</a>
+  <a href="https://preelock.vercel.app/#/install-guide">Installation guide</a>
   &nbsp;·&nbsp;
-  <a href="https://preelock.com/#/contact">Contact</a>
+  <a href="https://preelock.vercel.app/#/contact">Contact</a>
 </div>
 
 <br />

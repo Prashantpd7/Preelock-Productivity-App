@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => handleNavClick('download')}
             className={`px-3 py-1.5 text-sm font-medium transition rounded-md ${
-              currentPage === 'download'
+              currentPage === 'download' || currentPage === 'install-guide'
                 ? 'text-[#c3ed9b] bg-[#191c1a] border border-[#2b302c]'
                 : 'text-[#9ba69e] hover:text-[#e8ece8] hover:bg-[#191c1a]'
             }`}
@@ -190,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => handleNavClick('download')}
             className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-              currentPage === 'download' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
+              currentPage === 'download' || currentPage === 'install-guide' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
             }`}
           >
             Download Center (Mac, Windows, Extension, Store)

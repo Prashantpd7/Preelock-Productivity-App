@@ -1,4 +1,6 @@
-export type Page = 'home' | 'download' | 'contact';
+export type Page = 'home' | 'download' | 'install-guide' | 'contact';
+
+export type InstallGuidePlatform = 'windows-store' | 'windows-exe' | 'macos';
 
 export interface DownloadPlatform {
   id: string;

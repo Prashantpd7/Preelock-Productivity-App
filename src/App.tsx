@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { DownloadPage } from './pages/DownloadPage';
+import { InstallGuidePage } from './pages/InstallGuidePage';
 import { ContactPage } from './pages/ContactPage';
 
 export function App() {
@@ -13,12 +14,14 @@ export function App() {
   // "See Preelock in Action" section — drives the Navbar's "About" glow.
   const [aboutSectionInView, setAboutSectionInView] = useState(false);
 
-  // Sync with browser hash for shareable URLs (#download, #contact, #home)
+  // Sync with browser hash for shareable URLs (#download, #install-guide, #contact, #home)
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#/', '').replace('#', '');
       if (hash === 'download' || hash === 'downloads') {
         setCurrentPage('download');
+      } else if (hash === 'install-guide' || hash === 'installation-guide' || hash === 'guide') {
+        setCurrentPage('install-guide');
       } else if (hash === 'contact') {
         setCurrentPage('contact');
       } else {
@@ -77,6 +80,12 @@ export function App() {
         {currentPage === 'download' && (
           <DownloadPage
             initialPlatform={selectedPlatform}
+            setCurrentPage={navigateTo}
+          />
+        )}
+
+        {currentPage === 'install-guide' && (
+          <InstallGuidePage
             setCurrentPage={navigateTo}
           />
         )}

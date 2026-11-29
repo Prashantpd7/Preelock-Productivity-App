@@ -190,10 +190,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => handleNavClick('download')}
             className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-              currentPage === 'download' || currentPage === 'install-guide' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
+              currentPage === 'download' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
             }`}
           >
             Download Center (Mac, Windows, Extension, Store)
+          </button>
+          <button
+            onClick={() => handleNavClick('install-guide')}
+            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
+              currentPage === 'install-guide' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
+            }`}
+          >
+            Installation &amp; Safety Guide
           </button>
           <button
             onClick={() => handleNavClick('contact')}

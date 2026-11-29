@@ -56,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
                 className="inline-flex items-center gap-2 text-[#9ba69e] transition hover:text-[#c3ed9b]"
               >
                 <Mail className="h-4 w-4" />
-                Email Prashant
+                Email
               </a>
               <a
                 href="https://www.linkedin.com/in/prashantpd7/"
@@ -103,6 +103,11 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
               <li>
                 <button onClick={() => navigateTo('home', 'faq')} className="transition hover:text-[#c3ed9b]">
                   Frequently Asked Questions
+                </button>
+              </li>
+              <li>
+                <button onClick={() => navigateTo('install-guide')} className="transition hover:text-[#c3ed9b]">
+                  Installation &amp; Safety Guide
                 </button>
               </li>
             </ul>

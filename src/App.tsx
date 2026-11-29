@@ -14,24 +14,35 @@ export function App() {
   // "See Preelock in Action" section — drives the Navbar's "About" glow.
   const [aboutSectionInView, setAboutSectionInView] = useState(false);
 
-  // Sync with browser hash for shareable URLs (#download, #install-guide, #contact, #home)
+  // Sync with browser hash or path for shareable URLs (#download, #install-guide, #contact, #home)
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#/', '').replace('#', '');
-      if (hash === 'download' || hash === 'downloads') {
+    const resolveRoute = () => {
+      const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+      const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      const target = hash || path;
+
+      if (target === 'download' || target === 'downloads') {
         setCurrentPage('download');
-      } else if (hash === 'install-guide' || hash === 'installation-guide' || hash === 'guide') {
+      } else if (
+        target === 'install-guide' ||
+        target === 'installation-guide' ||
+        target === 'guide'
+      ) {
         setCurrentPage('install-guide');
-      } else if (hash === 'contact') {
+      } else if (target === 'contact') {
         setCurrentPage('contact');
       } else {
         setCurrentPage('home');
       }
     };
 
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    resolveRoute();
+    window.addEventListener('hashchange', resolveRoute);
+    window.addEventListener('popstate', resolveRoute);
+    return () => {
+      window.removeEventListener('hashchange', resolveRoute);
+      window.removeEventListener('popstate', resolveRoute);
+    };
   }, []);
 
   // Reset About highlight whenever the user leaves the Home page (so a stale

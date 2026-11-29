@@ -1,12 +1,14 @@
 <div align="center">
-  <img src="./public/assets/preelock-logo.png" alt="Preelock" width="72" />
+  <a href="https://preelock.com/">
+    <img src="./public/assets/preelock-logo.png" alt="Preelock" width="72" />
+  </a>
   <h1>Preelock</h1>
   <p><strong>Make room for your best work.</strong></p>
   <p>A local-first focus and screen-time companion for macOS and Windows.</p>
 
   <a href="https://preelock.com/#/download">Download Preelock</a>
   &nbsp;·&nbsp;
-  <a href="https://preelock.com/#/download">Installation guide</a>
+  <a href="https://preelock.com/#/install-guide">Installation guide</a>
   &nbsp;·&nbsp;
   <a href="https://preelock.com/#/contact">Contact</a>
 </div>
@@ -23,7 +25,7 @@
 
 ## What is Preelock?
 
-Preelock is a desktop focus toolkit for people who want more structure around
+[Preelock](https://preelock.com/) is a desktop focus toolkit for people who want more structure around
 their workday. Plan a task, start a timed session, choose app and website
 boundaries, and review your screen-time activity locally.
 
@@ -47,6 +49,8 @@ are stored on your computer.
 - **Keep your data close:** Preelock stores its history and settings locally
   using SQLite; no account or cloud sync is needed.
 
+Explore the full feature overview, walkthrough, and answers on the [Preelock website](https://preelock.com/).
+
 ### Browser support
 
 - **Safari on macOS:** Website controls are integrated into the Preelock desktop
@@ -54,7 +58,7 @@ are stored on your computer.
   not available in Safari.
 - **Chrome and compatible Chromium browsers:** Install the
   [Preelock extension from the Chrome Web Store](https://chromewebstore.google.com/detail/preelock/pfdhedjbablcphabdakgmdkiijddhepd),
-  then pair the browser profile with the desktop app.
+  then pair the browser profile with the desktop app (see the [setup guide](https://preelock.com/#/install-guide)).
 - Browser rules depend on the connected profile and the desktop app. Other
   browsers, profiles, or system-level access may not be covered.
 
@@ -65,7 +69,7 @@ are stored on your computer.
 
 ## Download Preelock
 
-Get the installers directly from the Preelock website:
+Get the installers directly from the [Preelock downloads page](https://preelock.com/#/download):
 
 | Platform | Download |
 | --- | --- |
@@ -75,15 +79,14 @@ Get the installers directly from the Preelock website:
 | Windows | [Open the Microsoft Store listing](https://apps.microsoft.com/detail/9mszq1bg05p6?hl=en-US&gl=IN) |
 | Chrome and compatible Chromium browsers | [Open the Chrome Web Store listing](https://chromewebstore.google.com/detail/preelock/pfdhedjbablcphabdakgmdkiijddhepd) |
 
-The website also provides the [installation and safety guide](https://preelock.com/#/download)
-and [SHA-256 checksums](https://preelock.com/downloads/SHA256SUMS.txt) for the
-direct desktop downloads.
+The website also provides the step-by-step [installation and safety guide](https://preelock.com/#/install-guide)
+for Windows and macOS.
 
 ### Install safely
 
 The public macOS app is not Apple-notarized, and the direct Windows installer is
 unsigned. Your operating system may show a trust or reputation warning. Read
-the on-site installation guide before proceeding. Never disable Gatekeeper,
+the [on-site installation and safety guide](https://preelock.com/#/install-guide) before proceeding. Never disable Gatekeeper,
 SmartScreen, Defender, antivirus, or other system protections to install an app.
 If your device or organization blocks installation, stop and contact your
 administrator.
@@ -91,8 +94,8 @@ administrator.
 ## Privacy
 
 Preelock is designed to work without an account or cloud sync. Activity checks
-are disclosed and require consent. Review the in-app setup and permissions
-before enabling optional activity features.
+are disclosed and require consent. Read more on the [Preelock website](https://preelock.com/)
+and review the in-app setup and permissions before enabling optional activity features.
 
 ## Get help
 

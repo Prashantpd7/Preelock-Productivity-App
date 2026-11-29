@@ -101,8 +101,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 1. HERO SECTION (Screen Forge Aesthetic)                  */}
       {/* ========================================================= */}
       <section className="relative pt-10 pb-12 md:pt-14 md:pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 xl:gap-10 items-center">
-          <div className="space-y-6 text-left">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 xl:gap-10 items-stretch">
+          <div className="flex flex-col justify-center space-y-6 text-left">
           
           {/* Screen Forge-style Giant Bold Headline */}
           <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-[#e8ece8] leading-[1.08]">
@@ -114,13 +114,30 @@ export const HomePage: React.FC<HomePageProps> = ({
              Everything you need to focus, blocking, Pomodoro and screen time, free on your PC. No account, no cloud, no tracking. Your data stays yours.
           </p>
 
+          <div className="flex flex-col sm:flex-row items-start gap-3 pt-2">
+            <button
+             onClick={() => setCurrentPage('download')}
+             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#c3ed9b] px-6 py-3.5 text-sm font-bold text-[#172213] shadow-[0_0_24px_rgba(195,237,155,0.2)] transition hover:brightness-105"
+            >
+             <Download className="h-4 w-4" />
+             <span>View Downloads</span>
+            </button>
+            <button
+             onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+             className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2b302c] bg-[#141715] px-6 py-3.5 text-sm font-semibold text-[#e8ece8] transition hover:border-[#c3ed9b]/50 hover:bg-[#191c1a]"
+            >
+             <span>Learn About Preelock</span>
+             <ChevronDown className="h-4 w-4 text-[#c3ed9b]" />
+            </button>
+          </div>
+
           </div>
 
         {/* ========================================================= */}
         {/* 2. ACTIVE PROTECTION & FOCUS SHOWCASE                    */}
         {/* ========================================================= */}
         <div id="demo-preview" className="min-w-0 w-full">
-          <div className="relative rounded-2xl border border-[#2b302c] bg-[#141715] p-2 shadow-[0_20px_70px_rgba(0,0,0,0.8)] overflow-hidden">
+          <div className="relative h-full rounded-2xl border border-[#2b302c] bg-[#141715] p-2 shadow-[0_20px_70px_rgba(0,0,0,0.8)] overflow-hidden">
             
             {/* macOS Window Title Bar */}
             <div className="flex h-9 items-center justify-between px-2 sm:px-3 border-b border-[#2b302c] bg-[#191c1a]/90 rounded-t-xl">
@@ -199,7 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             {/* Window Content Display */}
-            <div className="relative bg-[#101211] p-3 sm:p-4 rounded-b-xl overflow-hidden min-h-[300px] flex flex-col justify-center">
+            <div className="relative bg-[#101211] p-3 sm:p-4 rounded-b-xl overflow-hidden min-h-[300px] lg:min-h-[360px] flex flex-col justify-center">
               
               {mockupTab === 'sessions' && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-left">
@@ -376,22 +393,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
         </div>
-        </div>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 py-8">
-          <button
-            onClick={() => setCurrentPage('download')}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#c3ed9b] px-6 py-3.5 text-sm font-bold text-[#172213] shadow-[0_0_24px_rgba(195,237,155,0.2)] transition hover:brightness-105"
-          >
-            <Download className="h-4 w-4" />
-            <span>View Downloads</span>
-          </button>
-          <button
-            onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2b302c] bg-[#141715] px-6 py-3.5 text-sm font-semibold text-[#e8ece8] transition hover:border-[#c3ed9b]/50 hover:bg-[#191c1a]"
-          >
-            <span>Learn About Preelock</span>
-            <ChevronDown className="h-4 w-4 text-[#c3ed9b]" />
-          </button>
         </div>
       </section>
 

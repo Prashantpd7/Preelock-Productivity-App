@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   AlertTriangle,
+  ArrowDown,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -33,7 +34,10 @@ export const GuideFlowDiagram: React.FC<{ steps: FlowStepNode[] }> = ({ steps })
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c3ed9b]">
           Installation &amp; Trust Flow
         </span>
-        <span className="text-[11px] text-[#8f9b91]">Follow left to right</span>
+        <span className="text-[11px] text-[#8f9b91]">
+          <span className="md:hidden">Follow top to bottom</span>
+          <span className="hidden md:inline">Follow left to right</span>
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
@@ -65,10 +69,16 @@ export const GuideFlowDiagram: React.FC<{ steps: FlowStepNode[] }> = ({ steps })
                     {node.step}
                   </span>
                   {index < steps.length - 1 && (
-                    <ArrowRight
-                      className="hidden h-3.5 w-3.5 text-[#67756b] md:block"
-                      aria-hidden="true"
-                    />
+                    <>
+                      <ArrowDown
+                        className="h-3.5 w-3.5 text-[#67756b] md:hidden"
+                        aria-hidden="true"
+                      />
+                      <ArrowRight
+                        className="hidden h-3.5 w-3.5 text-[#67756b] md:block"
+                        aria-hidden="true"
+                      />
+                    </>
                   )}
                 </div>
 
@@ -134,7 +144,7 @@ export const WindowsStoreDiagram: React.FC = () => (
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+      <div className="grid grid-cols-1 gap-2 text-center text-[11px] sm:grid-cols-3">
         {[
           ['SmartScreen', 'Skipped (Store signed)'],
           ['Updates', 'Handled automatically'],
@@ -371,12 +381,12 @@ export const WindowsPermissionsDiagram: React.FC = () => (
 
     <div className="space-y-3">
       <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-3.5">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 text-xs font-bold text-[#e8ece8]">
-            <Monitor className="h-4 w-4 text-[#c3ed9b]" />
+            <Monitor className="h-4 w-4 shrink-0 text-[#c3ed9b]" />
             1. Preelock Desktop App (Local-First)
           </span>
-          <span className="rounded-full bg-[#c3ed9b]/15 px-2 py-0.5 text-[10px] font-semibold text-[#c3ed9b]">
+          <span className="shrink-0 rounded-full bg-[#c3ed9b]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#c3ed9b]">
             Allow background &amp; startup
           </span>
         </div>
@@ -385,19 +395,19 @@ export const WindowsPermissionsDiagram: React.FC = () => (
         </p>
       </div>
 
-      <div className="flex items-center justify-center gap-2 text-[10px] font-semibold text-[#c3ed9b]">
-        <span className="h-4 w-px bg-[#c3ed9b]/40" />
+      <div className="flex items-center justify-center gap-2 text-center text-[10px] font-semibold text-[#c3ed9b]">
+        <span className="h-4 w-px shrink-0 bg-[#c3ed9b]/40" />
         <span>Local loopback bridge (127.0.0.1 — no cloud upload)</span>
-        <span className="h-4 w-px bg-[#c3ed9b]/40" />
+        <span className="h-4 w-px shrink-0 bg-[#c3ed9b]/40" />
       </div>
 
       <div className="rounded-xl border border-[#2b302c] bg-[#191c1a] p-3.5">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 text-xs font-bold text-[#e8ece8]">
-            <ChromeIcon className="h-4 w-4 text-[#c3ed9b]" />
+            <ChromeIcon className="h-4 w-4 shrink-0 text-[#c3ed9b]" />
             2. Chrome / Edge / Brave Extension
           </span>
-          <span className="rounded-full bg-[#c3ed9b]/15 px-2 py-0.5 text-[10px] font-semibold text-[#c3ed9b]">
+          <span className="shrink-0 rounded-full bg-[#c3ed9b]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#c3ed9b]">
             Pair in Connections
           </span>
         </div>
@@ -428,35 +438,35 @@ export const MacDmgDragDiagram: React.FC = () => (
       <span className="text-[10px] text-[#67756b]">Finder</span>
     </div>
 
-    <div className="p-6">
-      <div className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-7">
+    <div className="p-4 sm:p-6">
+      <div className="flex flex-row items-center justify-center gap-3 sm:gap-7">
         {/* Preelock App Icon */}
         <div className="flex flex-col items-center gap-2">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#c3ed9b]/35 bg-[#191c1a] shadow-[0_0_24px_rgba(195,237,155,0.12)]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#c3ed9b]/35 bg-[#191c1a] shadow-[0_0_24px_rgba(195,237,155,0.12)] sm:h-16 sm:w-16">
             <img
               src="/assets/preelock-logo.png"
               alt="Preelock App"
-              className="h-10 w-10 object-contain"
+              className="h-8 w-8 object-contain sm:h-10 sm:w-10"
             />
           </div>
-          <span className="text-xs font-semibold text-[#e8ece8]">Preelock.app</span>
+          <span className="text-[11px] font-semibold text-[#e8ece8] sm:text-xs">Preelock.app</span>
         </div>
 
         {/* Drag indicator */}
         <div className="flex flex-col items-center gap-1">
-          <div className="flex items-center gap-2 rounded-full border border-dashed border-[#c3ed9b]/50 bg-[#c3ed9b]/10 px-3 py-1 text-[11px] font-bold text-[#c3ed9b]">
+          <div className="flex items-center gap-1.5 rounded-full border border-dashed border-[#c3ed9b]/50 bg-[#c3ed9b]/10 px-2.5 py-1 text-[10px] font-bold text-[#c3ed9b] sm:gap-2 sm:px-3 sm:text-[11px]">
             <span>Drag into</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           </div>
-          <span className="text-[10px] text-[#8f9b91]">Don&apos;t run inside .dmg</span>
+          <span className="text-center text-[10px] text-[#8f9b91]">Don&apos;t run inside .dmg</span>
         </div>
 
         {/* Applications Folder */}
         <div className="flex flex-col items-center gap-2">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#3e4740] bg-[#1a2229] text-sky-300">
-            <Folder className="h-9 w-9" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#3e4740] bg-[#1a2229] text-sky-300 sm:h-16 sm:w-16">
+            <Folder className="h-7 w-7 sm:h-9 sm:w-9" />
           </div>
-          <span className="text-xs font-semibold text-[#e8ece8]">Applications</span>
+          <span className="text-[11px] font-semibold text-[#e8ece8] sm:text-xs">Applications</span>
         </div>
       </div>
 
@@ -531,8 +541,8 @@ export const MacPrivacySecurityDiagram: React.FC = () => (
 
     <div className="grid grid-cols-1 sm:grid-cols-[150px_1fr]">
       {/* Settings Sidebar */}
-      <div className="hidden border-r border-[#2b302c] bg-[#141715]/60 p-3 text-[11px] sm:block">
-        <div className="space-y-1">
+      <div className="border-b border-[#2b302c] bg-[#141715]/60 p-2.5 text-[11px] sm:border-b-0 sm:border-r sm:p-3">
+        <div className="flex flex-wrap gap-1 sm:block sm:space-y-1">
           {['General', 'Appearance', 'Accessibility', 'Privacy & Security', 'Desktop & Dock'].map((item) => {
             const active = item === 'Privacy & Security';
             return (

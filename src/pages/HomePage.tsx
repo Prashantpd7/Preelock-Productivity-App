@@ -175,14 +175,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
 
-            <div className="mt-10 grid max-w-lg grid-cols-3 border-t border-white/10 pt-5">
+            <div className="mt-10 grid max-w-lg grid-cols-3 gap-2 border-t border-white/10 pt-5 sm:gap-4">
               {[
                 ['No account', 'to get started'],
                 ['Local SQLite', 'for your history'],
                 ['Open source', 'MIT licensed app'],
               ].map(([title, detail]) => (
-                <div key={title} className="pr-3">
-                  <p className="text-sm font-semibold text-[#e8ece8]">{title}</p>
+                <div key={title}>
+                  <p className="text-[13px] font-semibold text-[#e8ece8] sm:text-sm">{title}</p>
                   <p className="mt-1 text-[11px] leading-4 text-[#859187] sm:text-xs">
                     {detail}
                   </p>
@@ -191,7 +191,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[690px]" id="demo-preview">
+          <div className="relative mx-auto w-full max-w-[690px] scroll-mt-20" id="demo-preview">
             <div
               aria-hidden="true"
               className="absolute -inset-8 -z-10 rounded-[3rem] bg-[#c3ed9b]/[0.07] blur-3xl"
@@ -218,7 +218,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               />
             </div>
 
-            <div className="absolute -bottom-6 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl border border-white/10 bg-[#181d19]/95 p-3.5 shadow-2xl backdrop-blur-xl sm:-left-7 sm:bottom-8 sm:max-w-[260px] sm:p-4">
+            <div className="mt-3 flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-[#181d19]/95 p-3.5 shadow-2xl backdrop-blur-xl sm:absolute sm:-left-7 sm:bottom-8 sm:mt-0 sm:w-auto sm:max-w-[260px] sm:p-4">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#c3ed9b]/15 bg-[#c3ed9b]/[0.08] text-[#c3ed9b]">
                 <ShieldCheck className="h-5 w-5" />
               </span>

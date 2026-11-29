@@ -143,7 +143,7 @@ export const InstallGuidePage: React.FC<InstallGuidePageProps> = ({
           <span>Back to Downloads</span>
         </button>
 
-        <span className="hidden items-center gap-2 rounded-full border border-[#2b302c] bg-[#141715] px-3.5 py-1.5 text-xs text-[#9ba69e] sm:inline-flex">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#2b302c] bg-[#141715] px-3.5 py-1.5 text-xs text-[#9ba69e]">
           <ShieldCheck className="h-3.5 w-3.5 text-[#c3ed9b]" />
           <span>Official Installation &amp; Safety Guide</span>
         </span>

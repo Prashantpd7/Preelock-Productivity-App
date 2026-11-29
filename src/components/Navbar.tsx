@@ -74,7 +74,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         
         {/* Brand Logo & Name */}
-        <div 
+        <button
+          type="button"
           onClick={() => handleNavClick('home')}
           className="flex cursor-pointer items-center gap-3 transition-opacity hover:opacity-90"
         >
@@ -90,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Shield className="h-5 w-5 text-[#c3ed9b] hidden" id="fallback-icon" />
           </div>
           <span className="text-lg font-bold tracking-tight text-[#e8ece8]">Preelock</span>
-        </div>
+        </button>
 
         <nav className="hidden md:flex items-center gap-1 lg:gap-2 mx-auto">
           {/* About — scrolls to the "See Preelock in Action" video section
@@ -167,45 +168,31 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden border-b border-[#2b302c] bg-[#141715] px-4 py-4 space-y-2 shadow-2xl animate-in slide-in-from-top duration-150">
           <button
-            onClick={() => handleNavClick('home')}
-            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-              currentPage === 'home' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
+            onClick={() => handleNavClick('home', 'preelock-in-action')}
+            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${
+              currentPage === 'home' && aboutSectionInView
+                ? 'bg-[#191c1a] text-[#c3ed9b] border border-[#2b302c]'
+                : 'text-[#9ba69e] hover:bg-[#191c1a] hover:text-[#e8ece8]'
             }`}
           >
-            Home Overview
-          </button>
-          <button
-            onClick={() => handleNavClick('home', 'features')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-[#9ba69e] hover:bg-[#191c1a] hover:text-[#e8ece8]"
-          >
-            Features & Capabilities
-          </button>
-          <button
-            onClick={() => handleNavClick('home', 'demo-preview')}
-            className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-[#9ba69e] hover:bg-[#191c1a] hover:text-[#e8ece8]"
-          >
-            Interactive Demo
+            About
           </button>
           <button
             onClick={() => handleNavClick('download')}
-            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-              currentPage === 'download' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
+            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${
+              currentPage === 'download' || currentPage === 'install-guide'
+                ? 'bg-[#191c1a] text-[#c3ed9b] border border-[#2b302c]'
+                : 'text-[#9ba69e] hover:bg-[#191c1a] hover:text-[#e8ece8]'
             }`}
           >
-            Download Center (Mac, Windows, Extension, Store)
-          </button>
-          <button
-            onClick={() => handleNavClick('install-guide')}
-            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-              currentPage === 'install-guide' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
-            }`}
-          >
-            Installation &amp; Safety Guide
+            Downloads
           </button>
           <button
             onClick={() => handleNavClick('contact')}
-            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium ${
-              currentPage === 'contact' ? 'bg-[#191c1a] text-[#c3ed9b]' : 'text-[#9ba69e]'
+            className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${
+              currentPage === 'contact'
+                ? 'bg-[#191c1a] text-[#c3ed9b] border border-[#2b302c]'
+                : 'text-[#9ba69e] hover:bg-[#191c1a] hover:text-[#e8ece8]'
             }`}
           >
             Contact

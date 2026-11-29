@@ -19,19 +19,52 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const handleNavClick = (page: Page, sectionId?: string) => {
     setMobileMenuOpen(false);
+
+    // The header is a sticky bar (h-16 + 1px bottom border). A section anchor
+    // must land its top edge flush underneath it, so no strip of the previous
+    // section's background (the bright green glow band) shows between the
+    // navbar and the content. An optional "<id>-fit" element is scrolled
+    // fully into view as well.
+    const BOTTOM_GAP = 24;
+
+    const scrollToSection = (id: string) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const header = document.querySelector('header');
+      const NAVBAR_HEIGHT = header ? Math.round(header.getBoundingClientRect().height) : 64;
+
+      const docTop = el.getBoundingClientRect().top + window.scrollY;
+      let target = docTop - NAVBAR_HEIGHT;
+
+      const fit = document.getElementById(`${id}-fit`);
+      if (fit) {
+        const rect = fit.getBoundingClientRect();
+        const fitTop = rect.top + window.scrollY;
+        const fitBottom = fitTop + rect.height;
+        // Scroll further down only if the box would otherwise hang off the
+        // bottom of the viewport, and never so far that its top slips under
+        // the navbar.
+        const needed = fitBottom + BOTTOM_GAP - window.innerHeight;
+        target = Math.min(Math.max(target, needed), fitTop - NAVBAR_HEIGHT);
+      }
+
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({
+        top: Math.max(0, Math.min(target, maxScroll)),
+        behavior: 'smooth',
+      });
+    };
+
     if (currentPage !== page) {
       setCurrentPage(page);
       if (sectionId) {
-        setTimeout(() => {
-          const el = document.getElementById(sectionId);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
+        setTimeout(() => scrollToSection(sectionId), 100);
       } else {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     } else if (sectionId) {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      scrollToSection(sectionId);
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }

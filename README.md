@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://preelock.com/">
+  <a href="https://preelock.vercel.app/">
     <img src="./public/assets/preelock-logo.png" alt="Preelock" width="72" />
   </a>
   <h1>Preelock</h1>
@@ -25,7 +25,7 @@
 
 ## What is Preelock?
 
-[Preelock](https://preelock.com/) is a desktop focus toolkit for people who want more structure around
+[Preelock](https://preelock.vercel.app/) is a desktop focus toolkit for people who want more structure around
 their workday. Plan a task, start a timed session, choose app and website
 boundaries, and review your screen-time activity locally.
 
@@ -49,7 +49,7 @@ are stored on your computer.
 - **Keep your data close:** Preelock stores its history and settings locally
   using SQLite; no account or cloud sync is needed.
 
-Explore the full feature overview, walkthrough, and answers on the [Preelock website](https://preelock.com/).
+Explore the full feature overview, walkthrough, and answers on the [Preelock website](https://preelock.vercel.app/).
 
 ### Browser support
 
@@ -58,7 +58,7 @@ Explore the full feature overview, walkthrough, and answers on the [Preelock web
   not available in Safari.
 - **Chrome and compatible Chromium browsers:** Install the
   [Preelock extension from the Chrome Web Store](https://chromewebstore.google.com/detail/preelock/pfdhedjbablcphabdakgmdkiijddhepd),
-  then pair the browser profile with the desktop app (see the [setup guide](https://preelock.com/#/install-guide)).
+  then pair the browser profile with the desktop app (see the [setup guide](https://preelock.vercel.app/#/install-guide)).
 - Browser rules depend on the connected profile and the desktop app. Other
   browsers, profiles, or system-level access may not be covered.
 
@@ -69,24 +69,24 @@ Explore the full feature overview, walkthrough, and answers on the [Preelock web
 
 ## Download Preelock
 
-Get the installers directly from the [Preelock downloads page](https://preelock.com/#/download):
+Get the installers directly from the [Preelock downloads page](https://preelock.vercel.app/#/download):
 
 | Platform | Download |
 | --- | --- |
-| macOS · Apple Silicon | [Download the Mac app](https://preelock.com/downloads/Preelock-macOS-Apple-Silicon.dmg) |
-| macOS · Intel | [Download the Mac app](https://preelock.com/downloads/Preelock-macOS-Intel.dmg) |
-| Windows 10 / 11 · 64-bit | [Download the Windows installer](https://preelock.com/downloads/Preelock-Windows-Setup.exe) |
+| macOS · Apple Silicon | [Download the Mac app](https://preelock.vercel.app/downloads/Preelock-macOS-Apple-Silicon.dmg) |
+| macOS · Intel | [Download the Mac app](https://preelock.vercel.app/downloads/Preelock-macOS-Intel.dmg) |
+| Windows 10 / 11 · 64-bit | [Download the Windows installer](https://preelock.vercel.app/downloads/Preelock-Windows-Setup.exe) |
 | Windows | [Open the Microsoft Store listing](https://apps.microsoft.com/detail/9mszq1bg05p6?hl=en-US&gl=IN) |
 | Chrome and compatible Chromium browsers | [Open the Chrome Web Store listing](https://chromewebstore.google.com/detail/preelock/pfdhedjbablcphabdakgmdkiijddhepd) |
 
-The website also provides the step-by-step [installation and safety guide](https://preelock.com/#/install-guide)
+The website also provides the step-by-step [installation and safety guide](https://preelock.vercel.app/#/install-guide)
 for Windows and macOS.
 
 ### Install safely
 
 The public macOS app is not Apple-notarized, and the direct Windows installer is
 unsigned. Your operating system may show a trust or reputation warning. Read
-the [on-site installation and safety guide](https://preelock.com/#/install-guide) before proceeding. Never disable Gatekeeper,
+the [on-site installation and safety guide](https://preelock.vercel.app/#/install-guide) before proceeding. Never disable Gatekeeper,
 SmartScreen, Defender, antivirus, or other system protections to install an app.
 If your device or organization blocks installation, stop and contact your
 administrator.
@@ -94,11 +94,11 @@ administrator.
 ## Privacy
 
 Preelock is designed to work without an account or cloud sync. Activity checks
-are disclosed and require consent. Read more on the [Preelock website](https://preelock.com/)
+are disclosed and require consent. Read more on the [Preelock website](https://preelock.vercel.app/)
 and review the in-app setup and permissions before enabling optional activity features.
 
 ## Get help
 
 For installation assistance, bug reports, or product questions, use the
-[contact page](https://preelock.com/#/contact) or email
+[contact page](https://preelock.vercel.app/#/contact) or email
 [prashantdwivedi2112@gmail.com](mailto:prashantdwivedi2112@gmail.com).

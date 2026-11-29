@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Download, Menu, X, Shield } from 'lucide-react';
 import { Page } from '../types';
-import { GithubIcon } from './Icons';
 
 interface NavbarProps {
   currentPage: Page;
@@ -132,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right Action Buttons */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           {/* Download CTA Button */}
           <button
             onClick={() => handleNavClick('download')}
@@ -211,17 +210,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             Contact
           </button>
-          <div className="pt-2 border-t border-[#2b302c] flex gap-2">
-            <a
-              href="https://github.com/Prashantpd7/Preelock-Productivity-App"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-[#2b302c] bg-[#191c1a] py-2 text-xs font-semibold text-[#e8ece8]"
-            >
-              <GithubIcon className="h-4 w-4" />
-              GitHub Repository
-            </a>
-          </div>
         </div>
       )}
     </header>

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Page } from '../types';
 import { ExternalLink, Mail, Download } from 'lucide-react';
-import { GithubIcon } from './Icons';
 
 interface FooterProps {
   setCurrentPage: (page: Page) => void;
@@ -42,15 +41,6 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
             </p>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-2 text-xs">
-              <a
-                href="https://github.com/Prashantpd7/Preelock-Productivity-App"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#9ba69e] transition hover:text-[#c3ed9b]"
-              >
-                <GithubIcon className="h-4 w-4" />
-                GitHub
-              </a>
               <a
                 href="mailto:prashantdwivedi2112@gmail.com"
                 className="inline-flex items-center gap-2 text-[#9ba69e] transition hover:text-[#c3ed9b]"

@@ -70,7 +70,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             <Mail className="h-5 w-5" />
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-semibold text-[#e8ece8]">Email Prashant</span>
+            <span className="block text-xs font-semibold text-[#e8ece8]">Email</span>
             <span className="block break-all text-[11px] text-[#9ba69e]">prashantdwivedi2112@gmail.com</span>
           </span>
         </a>

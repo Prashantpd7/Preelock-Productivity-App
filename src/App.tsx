@@ -88,7 +88,6 @@ export function App() {
         )}
       </main>
 
-      {/* Site Footer */}
       <Footer setCurrentPage={navigateTo} />
     </div>
   );

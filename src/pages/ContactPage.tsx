@@ -54,10 +54,10 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       {/* Header */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
         <h1 className="text-4xl sm:text-5xl font-extrabold text-[#e8ece8] tracking-tight">
-          Contact Us
+          Let’s talk Preelock
         </h1>
         <p className="text-base text-[#9ba69e] leading-relaxed">
-          Have an idea, found a bug, or want to contribute? I'd love to hear from you.
+          Have a setup question, found a bug, or have an idea? Send a note to the developer.
         </p>
       </div>
 
@@ -95,9 +95,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       <div className="mx-auto w-full max-w-3xl">
         <div className="rounded-2xl border border-[#2b302c] bg-[#191c1a] p-6 sm:p-8 space-y-6">
           <div className="space-y-1">
-            <h2 className="text-xl font-bold text-[#e8ece8]">Send a Direct Message</h2>
+            <h2 className="text-xl font-bold text-[#e8ece8]">Write a message</h2>
             <p className="text-xs text-[#9ba69e]">
-              Fill out the form below to prepare a message, or contact me directly using the links above.
+              This form prepares an email in your mail app; it does not send anything from this website.
             </p>
           </div>
 
@@ -227,11 +227,11 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#c3ed9b] py-3 text-xs font-bold text-[#172213] shadow-[0_0_20px_rgba(195,237,155,0.2)] hover:brightness-105 active:translate-y-px transition disabled:opacity-50"
               >
                 {submitting ? (
-                  <span>Sending message...</span>
+                  <span>Preparing email...</span>
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    <span>Send Message</span>
+                    <span>Prepare email</span>
                   </>
                 )}
               </button>

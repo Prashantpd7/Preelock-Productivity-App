@@ -1,0 +1,3 @@
+c512f8fd0cd40b7d3d583d6f3bcc595424cea7bc558c5c0a64ede0debd579401  Preelock-macOS-Apple-Silicon.dmg
+ba50195cf54cbe24284aba8b5424889fbcf344400c119c11c0852a43fc19a078  Preelock-macOS-Intel.dmg
+b5d35258608d27aee720115cfd153b8f3c2486429fd10857fc1d39960ddd5c9b  Preelock-Windows-Setup.exe
